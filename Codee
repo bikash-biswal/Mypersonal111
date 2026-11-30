@@ -1,1 +1,6 @@
-git push -u origin Developer/Dev-SOEM_Maruti_RI_InvoiceDate_Fix-30112026
+Hi Saurav, update on both points:
+
+Invoice date: if INVOICEDATE is null, INSTRUMENT_DATE will now be sent.
+Re-inspection date: the RI date from ADG is now handled in the new format (uuuu-M-d) as well as the old one, and is sent to Maruti as YYYY-MM-DD. This was the reason claims like 400304201125110015201 were stuck after Claim Assessment.
+
+Code changes are pushed and the PR is raised for Raj's review. Once it's approved and deployed, I'll verify with the claims you shared and update you.
