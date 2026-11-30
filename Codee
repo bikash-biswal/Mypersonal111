@@ -1,6 +1,4 @@
-select *
-from claimreversesyncdtls
-where oem_name ilike '%MARUTI%'
-  and claim_status ilike '%INSPECTION%'
-order by last_updated_timestamp desc
-limit 5;
+select column_name, data_type
+from information_schema.columns
+where table_name = 'claimreversesyncdtls'
+order by ordinal_position;
