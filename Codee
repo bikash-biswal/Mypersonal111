@@ -1,9 +1,11 @@
-String reinspectionDate = getValueWithColumn(resSet, "REINSPECTION_DATE");
-DateTimeFormatter riInput = new DateTimeFormatterBuilder()
-        .appendOptional(DateTimeFormatter.ofPattern("d/M/uuuu[ H:m[:s]]"))
-        .appendOptional(DateTimeFormatter.ofPattern("uuuu-M-d"))
-        .toFormatter();
-output.put("reinspectionDate",
-        reinspectionDate != null && !reinspectionDate.trim().isEmpty()
-                ? LocalDate.parse(reinspectionDate.trim(), riInput).toString()
-                : JSONObject.NULL);
+String invoiceDate = getValueWithColumn(resSet, "INVOICEDATE");
+Object invoiceDateValue;
+if (invoiceDate != null && !invoiceDate.trim().isEmpty()) {
+    invoiceDateValue = LocalDate.parse(invoiceDate.trim(), DateTimeFormatter.ofPattern("d/M/yyyy"));
+} else if (settlementDate != null && !settlementDate.trim().isEmpty()) {
+    // INVOICEDATE null -> send INSTRUMENT_DATE (business request)
+    invoiceDateValue = LocalDate.parse(settlementDate.trim(), DateTimeFormatter.ofPattern("d/M/uuuu H:m[:s]"));
+} else {
+    invoiceDateValue = JSONObject.NULL;
+}
+output.put("invoiceDate", invoiceDateValue);
