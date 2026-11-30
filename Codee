@@ -1,10 +1,15 @@
-Hi Akash,
+Hi Adarsh,
 
-Please find attached the Request-Response XML for claim no. 500401201126110238901 (Ranjith Kumar, Maruti) across the available stages.
+Quick update:
 
-Current claim status: SURVEYOR_APPOINTMENT (last updated 10-Nov-2026).
+Claims: KT with Raj ongoing. I've been working on Claims tickets, and this week I'm working on the Maruti re-inspection date format and invoice date changes.
 
-Please let us know if any further details are needed.
+SPP-WC: Ankush has also assigned me the below SPP-WC items with Smriti:
+1. WC – In case of annual policies, end date is not getting updated correctly (start 7-Dec)
+2. WC – Copy option is not working for proposal (start 9-Dec)
+3. WC – UW is unable to reject the proposal, button is not working (start 11-Dec)
 
-Regards,
+I'll need code/DB access and a quick KT before that.
+
+Thanks,
 Rakesh
