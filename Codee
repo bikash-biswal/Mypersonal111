@@ -1,1 +1,1 @@
-git add src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
+git commit -m "Maruti reverse sync: send INSTRUMENT_DATE when INVOICEDATE is null; accept d/M/uuuu and uuuu-M-d for REINSPECTION_DATE"
