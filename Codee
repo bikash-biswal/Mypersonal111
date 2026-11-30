@@ -1,4 +1,14 @@
-select column_name, data_type
-from information_schema.columns
-where table_name = 'claimreversesyncdtls'
-order by ordinal_position;
+select r.crsd_id,
+       r.ins_claim_no,
+       r.visof_claim_no,
+       n.oem_name,
+       r.claim_status,
+       r.last_updated_timestamp,
+       r.reinspection_request->>'reinspectionDate' as reinspection_date_sent,
+       r.reinspection_request,
+       r.reinspection_response
+from claimreversesyncdtls r
+left join claimintimationdtls n on n.ins_claim_no = r.ins_claim_no
+where r.reinspection_request is not null
+order by r.last_updated_timestamp desc
+limit 10;
