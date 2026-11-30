@@ -1,11 +1,1 @@
-String invoiceDate = getValueWithColumn(resSet, "INVOICEDATE");
-Object invoiceDateValue;
-if (invoiceDate != null && !invoiceDate.trim().isEmpty()) {
-    invoiceDateValue = LocalDate.parse(invoiceDate.trim(), DateTimeFormatter.ofPattern("d/M/yyyy"));
-} else if (settlementDate != null && !settlementDate.trim().isEmpty()) {
-    // INVOICEDATE null -> send INSTRUMENT_DATE (business request)
-    invoiceDateValue = LocalDate.parse(settlementDate.trim(), DateTimeFormatter.ofPattern("d/M/uuuu H:m[:s]"));
-} else {
-    invoiceDateValue = JSONObject.NULL;
-}
-output.put("invoiceDate", invoiceDateValue);
+git checkout -b Developer/Dev-SOEM_Maruti_RI_InvoiceDate_Fix-30112026
