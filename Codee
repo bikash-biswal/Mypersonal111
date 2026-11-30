@@ -1,6 +1,6 @@
-select ins_claim_no, claim_status, last_updated_timestamp,
-       reinspection_request, reinspection_response,
-       settlement_request, settlement_response
+select ins_claim_no, claim_status,
+       claim_assessment_response,
+       final_assessment_response
 from claimreversesyncdtls
 where ins_claim_no in ('400304201125110015201','400304201125110018301',
                        '500107201125110018401','200701201126110127301');
