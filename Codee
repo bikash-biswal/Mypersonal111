@@ -5,14 +5,12 @@ Changes in ADGProcedureCall.java (fetchReverseClaim) – Maruti reverse sync:
    - Old pattern d/M/uuuu H:m[:s] failed to parse, so the RI request was never
      generated and claims stayed at CLAIM_ASSESSMENT.
    - Now parsed with d/M/uuuu and sent to Maruti as YYYY-MM-DD.
-   - Example claims: 400304201125110015201, 400304201125110018301
 
 2. Settlement stage (SETTLEMENT / NON_MI_SETTLEMENT)
    - If INVOICEDATE is null/empty, INSTRUMENT_DATE is sent as invoiceDate
-     (business request from Saurav).
-   - Example claim: 500107201125110018401
+     (business request).
 
 Testing:
 - Date parsing tested standalone; output is YYYY-MM-DD.
 - RI change verified by Aadesh.
-- To be verified in UAT with the above claims after deployment.
+- To be verified in UAT after deployment.
