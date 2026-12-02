@@ -1,1 +1,4 @@
-Hi Adarsh, Ankush has assigned me SPP-WC items, starting 7-Dec. I'm also working on Claims. Which should I focus on now: Claims or SPP-WC?
+select column_name, data_type
+from information_schema.columns
+where table_name = 'claimdocumentupload'
+order by ordinal_position;
