@@ -1,1 +1,3 @@
-insert\s+into\s+[\w.`]*lead_details
+SELECT id, product_lead_id, created_on
+FROM Renewal_System.lead_details
+WHERE product_lead_id = 2333963;
