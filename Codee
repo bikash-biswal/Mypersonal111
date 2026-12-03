@@ -1,5 +1,1 @@
-Analysis chal raha hai, kuch strong points mile hain. Kal tak RCA share kar dunga. Bas ek baat confirm kar do, DRC exactly kya hai
-
-/api/leads/save (Motor) mein dialer push (pushLead) ka code commented hai, isliye motor leads dialer tak nahi ja rahi.
-/api/policy/save/renewalLead (Renewal) mein controller level par dialer push nahi hai. Service layer mein confirm kar raha hoon.
-Data Lake fetch API (/retrieve-datalake) technically broken hai: SELECT query update() se chal rahi hai aur DB credentials blank hain.
+insert\s+into\s+[\w.`]*lead_details
