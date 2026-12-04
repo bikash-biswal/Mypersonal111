@@ -1,1 +1,3 @@
-5982 ka issue mil gaya hai. Renewal leads mein telecaller assign nahi hai (NULL hai), aur lead details wale code mein uska null check nahi tha. Isliye API fail ho rahi thi aur "Failed to fetch lead policy details" aa raha tha.
+SELECT id, new_policy_policy_start_date, new_policy_policy_end_date
+FROM Renewal_System.lead_details
+WHERE product_lead_id = 2333963;
