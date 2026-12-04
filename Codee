@@ -1,15 +1,1 @@
-Hi Atharva,
-
-The fix for the Maruti reverse sync issue (paid stuck cases) is ready for PROD deployment.
-
-Changes (ADGProcedureCall.java – fetchReverseClaim):
-1. Re-inspection stage: ADG now sends REINSPECTION_DATE without time. The old date pattern failed to parse, so the re-inspection request was not generated and claims remained at CLAIM_ASSESSMENT. The date is now parsed correctly and sent to Maruti as YYYY-MM-DD.
-2. Settlement stage: if INVOICEDATE is null/empty, INSTRUMENT_DATE is now sent as invoiceDate (as requested by business).
-
-Release branch: Release/Release-1.0.1-04122026-Maruti_Changes
-The change has been validated by Aadesh.
-
-@Chaudhary, Atharva, please obtain the required approval for the fix and create a JIRA ticket for the PROD deployment. This is urgent as it is needed to clear the Maruti paid stuck cases.
-
-Thanks & Regards,
-Rakesh Kumar Sahu
+Maruti Reverse Sync – RI Date Format & Invoice Date Fix – PROD Deployment
