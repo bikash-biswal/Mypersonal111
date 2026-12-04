@@ -1,1 +1,9 @@
-heck with Raj about what? The Maruti deployment, or something else?
+-- 1
+SELECT * FROM Renewal_System.policy_type_master;
+
+-- 2
+SELECT id, status, sources, category FROM Renewal_System.policy_master WHERE id = 2333963;
+
+
+-- 3 (query 2 mein jo status aaye, wo yahan daalo)
+SELECT * FROM Renewal_System.status WHERE id = <status_value>;
