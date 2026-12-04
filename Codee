@@ -1,9 +1,10 @@
--- 1
-SELECT * FROM Renewal_System.policy_type_master;
-
--- 2
-SELECT id, status, sources, category FROM Renewal_System.policy_master WHERE id = 2333963;
-
-
--- 3 (query 2 mein jo status aaye, wo yahan daalo)
-SELECT * FROM Renewal_System.status WHERE id = <status_value>;
+SELECT ld.id AS ld_id,
+       pm.tellecaller_user_id,
+       ld.insurance_vertical_id,
+       ld.product_type_id,
+       ld.policy_type_id,
+       (SELECT COUNT(*) FROM Renewal_System.status st WHERE st.id = pm.status) AS status_ok,
+       (SELECT COUNT(*) FROM Renewal_System.product_type pt WHERE pt.id = ld.product_type_id) AS product_type_ok
+FROM Renewal_System.policy_master pm
+JOIN Renewal_System.lead_details ld ON pm.id = ld.product_lead_id
+WHERE pm.id = 2333963;
