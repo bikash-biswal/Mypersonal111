@@ -1,1 +1,4 @@
-Hi Smriti, 5982 ka issue mil gaya. LMS site par Renewal lead kholne par "Failed to fetch lead policy details" aa raha tha. Logs check kiye. Renewal leads ki lead_details mein same lead ki 2 entries hain, aur query 1 hi row expect karti hai, isliye /api/leads/details API fail ho rahi thi. Query mein ORDER BY id DESC LIMIT 1 lagakar fix kar diya hai, ab renewal lead ki details khul jayengi. Duplicate entry createRenewalLead ki wajah se ban rahi hai, uske liye alag se fix karna padega.
+SELECT pm.policy_Number, ld.id, ld.previous_policy_number
+FROM Renewal_System.policy_master pm
+JOIN Renewal_System.lead_details ld ON pm.id = ld.product_lead_id
+WHERE pm.id = 2333963;
