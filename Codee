@@ -1,4 +1,1 @@
-SELECT id, product_lead_id, first_name, mobile_number, policy_number,
-       source_id, policy_type_id, product_type_id, created_by, created_on
-FROM Renewal_System.lead_details
-WHERE product_lead_id = 2333963;
+SELECT * FROM Renewal_System.source_master WHERE id = 3;
