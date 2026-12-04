@@ -1,1 +1,1 @@
-Ok Aadesh, thanks. I've already sent the mail to Atharva for approval and JIRA ticket. Is there anything else I need to do for the DevOps team, or will they pick it up once the manager approves?
+5982 ka issue mil gaya hai. Renewal leads mein telecaller assign nahi hai (NULL hai), aur lead details wale code mein uska null check nahi tha. Isliye API fail ho rahi thi aur "Failed to fetch lead policy details" aa raha tha.
