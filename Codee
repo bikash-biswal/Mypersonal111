@@ -1,3 +1,1 @@
-SELECT id, new_policy_policy_start_date, new_policy_policy_end_date
-FROM Renewal_System.lead_details
-WHERE product_lead_id = 2333963;
+?NullPointerException ?DateTimeParseException ?SQLException ?IncorrectResultSize ?NumberFormatException
