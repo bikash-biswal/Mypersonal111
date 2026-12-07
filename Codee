@@ -1,1 +1,1 @@
-git add src/main/java/com/lgi/lms/repository/impl/PolicyLeadRepositoryImpl.java src/main/java/com/lgi/lms/repository/impl/PolicyMasterRepositoryImpl.java
+git diff --cached --stat
