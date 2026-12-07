@@ -1,4 +1,20 @@
-SELECT pm.policy_Number, ld.id, ld.previous_policy_number
-FROM Renewal_System.policy_master pm
-JOIN Renewal_System.lead_details ld ON pm.id = ld.product_lead_id
-WHERE pm.id = 2333963;
+# 1. Base branch par jao aur latest code lo
+git checkout <base-branch>
+git pull origin <base-branch>
+
+# 2. Apni naya branch banao
+git checkout -b fix/PMC-5982-renewal-lead-details
+
+# 3. STS mein 3 changes karo, Ctrl+S, phir dekho kya badla
+git status
+git diff
+
+# 4. Sirf wahi 2 files add karo
+git add src/main/java/.../PolicyLeadRepositoryImpl.java
+git add src/main/java/.../PolicyMasterRepositoryImpl.java
+
+# 5. Commit
+git commit -m "PMC-5982: fix lead details error for renewal leads & prevent duplicate lead_details"
+
+# 6. Push
+git push -u origin fix/PMC-5982-renewal-lead-details
