@@ -1,1 +1,1 @@
-git push -u origin fix/PMC-5982-renewal-lead-details
+"Smriti, PMC-5982 ka code commit ho gaya hai, par push par 403 aa raha hai: Write access to repository not granted. Mujhe lmigtech/intl-apac-in-gha-lms-webservice-api repo par write access chahiye. Kisse request karun?"
