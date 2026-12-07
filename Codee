@@ -1,11 +1,1 @@
-SELECT
-  COUNT(*) FILTER (WHERE r.settlement_request IS NULL) AS pending,
-  COUNT(*) FILTER (WHERE r.settlement_response::text ILIKE '%WS00%') AS success,
-  COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL
-                     AND (r.settlement_response IS NULL
-                          OR r.settlement_response::text NOT ILIKE '%WS00%')) AS failed,
-  COUNT(*) AS total
-FROM claimreversesyncdtls r
-WHERE EXISTS (SELECT 1 FROM claimintimationdtls c
-              WHERE c.visof_claim_no = r.visof_claim_no
-                AND UPPER(c.oem_name) = 'MARUTI');
+Aapne dusre issue ke liye connect karne ko bola tha. Wo kya issue hai? Jab tak access aata hai, main us par analysis shuru kar sakta hoon
