@@ -1,1 +1,12 @@
-No separate incident for Maruti Reverse Sync as of now. IM712179 is the one Saurav shared. These paid cases are stuck because reverse sync failed (RI date and invoice date issue), and that is what this fix covers. If a dedicated incident is required, I'll ask Saurav to raise one.
+Subject: Urgent: Approval required for myAccess Request 4491621
+
+Hi <Manager Name>,
+
+I have raised a myAccess request for the LDAP group ldap_prod_INAWS_APAC_LII_STRATEGIC_LMS_Devper to get write access to the LMS GitHub repository.
+
+Request ID: 4491621
+
+This is urgent, as I need this access to push a pending code fix. Could you please approve it at the earliest?
+
+Thanks & Regards,
+Rakesh Kumar Sahu
