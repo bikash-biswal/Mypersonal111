@@ -9,6 +9,8 @@ git checkout -b fix/PMC-5982-renewal-lead-details
 git status
 git diff
 
+git for-each-ref --sort=-committerdate refs/remotes/origin/Release --format='%(committerdate:short) %(refname:short)' | head -5
+
 # 4. Sirf wahi 2 files add karo
 git add src/main/java/.../PolicyLeadRepositoryImpl.java
 git add src/main/java/.../PolicyMasterRepositoryImpl.java
