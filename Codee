@@ -1,1 +1,1 @@
-Thanks Saurav. Atharva is raising the JIRA now. Will let you know if there's any delay.
+git commit -m "PMC-5982: fix lead details error for renewal leads & prevent duplicate lead_details"
