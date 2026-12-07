@@ -1,36 +1,9 @@
-# 1. Base branch par jao aur latest code lo
-git checkout <base-branch>
-git pull origin <base-branch>
-
-# 2. Apni naya branch banao
-git checkout -b fix/PMC-5982-renewal-lead-details
-
-# 3. STS mein 3 changes karo, Ctrl+S, phir dekho kya badla
-git status
-git diff
-
-git for-each-ref --sort=-committerdate refs/remotes/origin/Release --format='%(committerdate:short) %(refname:short)' | head -5
-
-# 4. Sirf wahi 2 files add karo
-git add src/main/java/.../PolicyLeadRepositoryImpl.java
-git add src/main/java/.../PolicyMasterRepositoryImpl.java
-
-# 5. Commit
-git commit -m "PMC-5982: fix lead details error for renewal leads & prevent duplicate lead_details"
-
-# 6. Push
-git push -u origin fix/PMC-5982-renewal-lead-details
-
-Yes, Aadesh has reviewed and validated the code. As per the process, I've created the release branch Release/Release-1.0.1-04122026-Maruti_Changes for Prod. Let me know if you need anything else for the JIRA.
-
-
-Hi Atharva, any update on the Maruti fix PROD deployment approval and JIRA?
-
-"Latest prod branch se matlab Release wali latest branch (release-0.0.2-01.12.26-DispositionListChanges) ya master?"
-
-git fetch origin
-git checkout -b fix/PMC-5982-renewal-lead-details origin/Release/release-0.0.2-01.12.26-DispositionListChanges
-
-
-String sql = "SELECT id FROM lead_details WHERE product_lead_id= ? AND insurance_vertical_id = ? ORDER BY id DESC LIMIT 1";
-ORDER BY ld.id DESC
+        // PMC-5982: is policy ki lead pehle se hai to dobara INSERT mat karo
+        if (request.getId() != null) {
+            List<Integer> existingLead = jdbcTemplate.queryForList(
+                    "SELECT id FROM lead_details WHERE product_lead_id = ? AND insurance_vertical_id = ? ORDER BY id DESC LIMIT 1",
+                    Integer.class, request.getId(), insuranceVerticalId);
+            if (!existingLead.isEmpty()) {
+                return existingLead.get(0);
+            }
+        }
