@@ -1,9 +1,1 @@
-        // PMC-5982: is policy ki lead pehle se hai to dobara INSERT mat karo
-        if (request.getId() != null) {
-            List<Integer> existingLead = jdbcTemplate.queryForList(
-                    "SELECT id FROM lead_details WHERE product_lead_id = ? AND insurance_vertical_id = ? ORDER BY id DESC LIMIT 1",
-                    Integer.class, request.getId(), insuranceVerticalId);
-            if (!existingLead.isEmpty()) {
-                return existingLead.get(0);
-            }
-        }
+Hi Saurav, Atharva is raising the JIRA now. Once it's approved, DevOps will deploy i
