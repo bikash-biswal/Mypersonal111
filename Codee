@@ -1,3 +1,11 @@
-Not yet. Atharva is raising it with IM712179. I'll update you once it's approved.
-
-Hi Atharva, any update on the JIRA? Saurav is asking. Please share the JIRA ID once raised.
+SELECT r.visof_claim_no,
+       r.claim_status,
+       LEFT(r.settlement_response::text, 300) AS settlement_resp,
+       r.last_updated_timestamp
+FROM claimreversesyncdtls r
+WHERE r.settlement_request IS NOT NULL
+  AND EXISTS (SELECT 1 FROM claimintimationdtls c
+              WHERE c.visof_claim_no = r.visof_claim_no
+                AND UPPER(c.oem_name) = 'MARUTI')
+ORDER BY r.last_updated_timestamp DESC
+LIMIT 20;
