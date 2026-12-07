@@ -1,11 +1,11 @@
-SELECT r.visof_claim_no,
-       r.claim_status,
-       LEFT(r.settlement_response::text, 300) AS settlement_resp,
-       r.last_updated_timestamp
+SELECT
+  COUNT(*) FILTER (WHERE r.settlement_request IS NULL) AS pending,
+  COUNT(*) FILTER (WHERE r.settlement_response::text ILIKE '%WS00%') AS success,
+  COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL
+                     AND (r.settlement_response IS NULL
+                          OR r.settlement_response::text NOT ILIKE '%WS00%')) AS failed,
+  COUNT(*) AS total
 FROM claimreversesyncdtls r
-WHERE r.settlement_request IS NOT NULL
-  AND EXISTS (SELECT 1 FROM claimintimationdtls c
+WHERE EXISTS (SELECT 1 FROM claimintimationdtls c
               WHERE c.visof_claim_no = r.visof_claim_no
-                AND UPPER(c.oem_name) = 'MARUTI')
-ORDER BY r.last_updated_timestamp DESC
-LIMIT 20;
+                AND UPPER(c.oem_name) = 'MARUTI');
