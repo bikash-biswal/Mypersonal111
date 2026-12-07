@@ -33,3 +33,4 @@ git checkout -b fix/PMC-5982-renewal-lead-details origin/Release/release-0.0.2-0
 
 
 String sql = "SELECT id FROM lead_details WHERE product_lead_id= ? AND insurance_vertical_id = ? ORDER BY id DESC LIMIT 1";
+ORDER BY ld.id DESC
