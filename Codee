@@ -27,3 +27,6 @@ Yes, Aadesh has reviewed and validated the code. As per the process, I've create
 Hi Atharva, any update on the Maruti fix PROD deployment approval and JIRA?
 
 "Latest prod branch se matlab Release wali latest branch (release-0.0.2-01.12.26-DispositionListChanges) ya master?"
+
+git fetch origin
+git checkout -b fix/PMC-5982-renewal-lead-details origin/Release/release-0.0.2-01.12.26-DispositionListChanges
