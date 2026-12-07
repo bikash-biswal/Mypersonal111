@@ -1,1 +1,1 @@
-https://github.com/<username>
+No separate incident for Maruti Reverse Sync as of now. IM712179 is the one Saurav shared. These paid cases are stuck because reverse sync failed (RI date and invoice date issue), and that is what this fix covers. If a dedicated incident is required, I'll ask Saurav to raise one.
