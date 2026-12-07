@@ -21,6 +21,8 @@ git commit -m "PMC-5982: fix lead details error for renewal leads & prevent dupl
 # 6. Push
 git push -u origin fix/PMC-5982-renewal-lead-details
 
+Yes, Aadesh has reviewed and validated the code. As per the process, I've created the release branch Release/Release-1.0.1-04122026-Maruti_Changes for Prod. Let me know if you need anything else for the JIRA.
+
 
 Hi Atharva, any update on the Maruti fix PROD deployment approval and JIRA?
 
