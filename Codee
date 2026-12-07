@@ -30,3 +30,6 @@ Hi Atharva, any update on the Maruti fix PROD deployment approval and JIRA?
 
 git fetch origin
 git checkout -b fix/PMC-5982-renewal-lead-details origin/Release/release-0.0.2-01.12.26-DispositionListChanges
+
+
+String sql = "SELECT id FROM lead_details WHERE product_lead_id= ? AND insurance_vertical_id = ? ORDER BY id DESC LIMIT 1";
