@@ -16,7 +16,15 @@ Maruti reverse sync claims were stuck at CLAIM_ASSESSMENT (Incident: IM712179).
 - ADGProcedureCall.java (Maruti reverse sync only; other OEMs not affected)
 
 
-https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/tree/Release/Release-1.0.1-04122026-Maruti_Changes
-
 ## Testing
 - Date parsing tested locally with sample values.
+
+--------------------------------------------------------
+SELECT COUNT(*) AS stuck
+FROM claimreversesyncdtls r
+WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
+  AND r.claim_status = 'CLAIM_ASSESSMENT'
+  AND (r.reinspection_request IS NULL OR r.settlement_request IS NULL);
+
+-------------------------------------
+https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/tree/Release/Release-1.0.1-04122026-Maruti_Changes
