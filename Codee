@@ -1,1 +1,1 @@
-git --no-pager show --stat df9b4d9
+PMC-5982: Fix lead details error for renewal leads & prevent duplicate lead_details
