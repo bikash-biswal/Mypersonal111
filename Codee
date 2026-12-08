@@ -22,3 +22,19 @@ LEFT JOIN Renewal_System.sub_dispositions sd ON sd.id = ldd.sub_disposition_id
 WHERE ldd.leaddetail_id = 1900704
 ORDER BY ldd.id
 LIMIT 50;
+----------------------------------
+
+SELECT d.bucket, sd.label, COUNT(*) AS total,
+       MIN(ldd.created_at) AS first_time, MAX(ldd.created_at) AS last_time
+FROM Renewal_System.lead_disposition_details ldd
+LEFT JOIN Renewal_System.dispositions d ON d.id = ldd.disposition_id
+LEFT JOIN Renewal_System.sub_dispositions sd ON sd.id = ldd.sub_disposition_id
+WHERE ldd.leaddetail_id = 1900704
+GROUP BY d.bucket, sd.label
+ORDER BY first_time;
+--------------------------------------------------------
+SELECT DATE(created_date_time) AS day, COUNT(*) AS nc_count
+FROM Renewal_System.dailer_nc_data
+WHERE lead_id = 1900704
+GROUP BY day
+ORDER BY day;
