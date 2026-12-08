@@ -1,4 +1,9 @@
-select column_name, data_type
-from information_schema.columns
-where table_name = 'claimreversesyncdtls'
-  and (column_name ilike '%xml%' or column_name ilike '%settle%');
+select count(*) ,
+(xpath(
+        '//*[local-name()="RejectionMsg"]/text()',
+        r.payment_details_response_xml
+    ))[1]::text AS str_rejection_msg
+   from claimreversesyncdtls r
+   where r.ins_claim_no in (select ins_claim_no from nonoemintimationdtls where oem_name like '%MAHINDRA%')
+     and r.payment_details_response_xml is not null
+group by str_rejection_msg;
