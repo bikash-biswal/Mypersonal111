@@ -1,1 +1,2 @@
-git push -u origin fix/PMC-5982-renewal-lead-details
+cd ~/Downloads/Claims/intl-apac-in-gha-soem-claims-service
+git reflog show --date=format:"%d-%b-%Y %H:%M" origin/Developer/Dev-SOEM_Maruti_RI_InvoiceDate_Fix-30112026
