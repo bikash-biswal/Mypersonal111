@@ -1,1 +1,11 @@
-PMC-5982: Fix lead details error for renewal leads & prevent duplicate lead_details
+**Issue:** Renewal lead open karne par "Failed to fetch lead policy details" error.
+
+**Root cause:** createRenewalLead (case car/two) mein existing lead ko findLeadDetailsByPolicyNumber se check kiya jata hai. Agar existing lead ka policy_number NULL/alag hai, to lead nahi milti aur createLeadForCustomerPortal same product_lead_id ke liye dusri lead_details row insert kar deta hai. Phir findLeadIdByPolicyMasterId mein queryForObject 2 rows milne par IncorrectResultSizeDataAccessException throw karta hai.
+
+**Changes:**
+1. PolicyLeadRepositoryImpl.findLeadIdByPolicyMasterId: added ORDER BY id DESC LIMIT 1
+2. PolicyLeadRepositoryImpl.findPolicyLeadById: added ORDER BY ld.id DESC before limit 1
+3. PolicyMasterRepositoryImpl.createLeadForCustomerPortal: if lead already exists for product_lead_id + insurance_vertical_id, return existing id instead of inserting a duplicate
+
+
+**Note:** Existing duplicate rows in prod may need cleanup via DBA (if required).
