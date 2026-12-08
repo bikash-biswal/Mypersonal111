@@ -1,11 +1,47 @@
-SELECT c.oem_name,
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NULL) AS pending,
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
-                                             AND r.settlement_response IS NULL) AS success,
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
-                                             AND r.settlement_response IS NOT NULL) AS failed,
-  COUNT(DISTINCT r.visof_claim_no) AS total
+maruti
+-------------
+SELECT COUNT(*) AS count,
+       COALESCE(substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
+                substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')) AS str_rejection_msg
 FROM claimreversesyncdtls r
-JOIN claimintimationdtls c ON c.visof_claim_no = r.visof_claim_no
-GROUP BY c.oem_name
-ORDER BY c.oem_name;
+WHERE r.settlement_request IS NOT NULL
+  AND (r.ins_claim_no IN (SELECT ins_claim_no FROM claimintimationdtls WHERE oem_name LIKE '%MARUTI%')
+    OR r.ins_claim_no IN (SELECT ins_claim_no FROM nonoemintimationdtls WHERE oem_name LIKE '%MARUTI%'))
+GROUP BY str_rejection_msg
+ORDER BY count DESC;
+
+Hyundai---
+------------
+SELECT COUNT(*) AS count,
+       COALESCE(substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
+                substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')) AS str_rejection_msg
+FROM claimreversesyncdtls r
+WHERE r.settlement_request IS NOT NULL
+  AND (r.ins_claim_no IN (SELECT ins_claim_no FROM claimintimationdtls WHERE oem_name LIKE '%HYUNDAI%')
+    OR r.ins_claim_no IN (SELECT ins_claim_no FROM nonoemintimationdtls WHERE oem_name LIKE '%HYUNDAI%'))
+GROUP BY str_rejection_msg
+ORDER BY count DESC;
+
+HONDA
+--
+SELECT COUNT(*) AS count,
+       COALESCE(substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
+                substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')) AS str_rejection_msg
+FROM claimreversesyncdtls r
+WHERE r.settlement_request IS NOT NULL
+  AND (r.ins_claim_no IN (SELECT ins_claim_no FROM claimintimationdtls WHERE oem_name LIKE '%HYUNDAI%')
+    OR r.ins_claim_no IN (SELECT ins_claim_no FROM nonoemintimationdtls WHERE oem_name LIKE '%HYUNDAI%'))
+GROUP BY str_rejection_msg
+ORDER BY count DESC;
+
+MAHINDRA--
+--
+SELECT COUNT(*) AS count,
+       COALESCE(substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
+                substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')) AS str_rejection_msg
+FROM claimreversesyncdtls r
+WHERE r.settlement_request IS NOT NULL
+  AND (r.ins_claim_no IN (SELECT ins_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MAHINDRA%')
+    OR r.ins_claim_no IN (SELECT ins_claim_no FROM nonoemintimationdtls WHERE oem_name ILIKE '%MAHINDRA%'))
+GROUP BY str_rejection_msg
+ORDER BY count DESC;
