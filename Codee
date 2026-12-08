@@ -1,12 +1,2 @@
-select coalesce(c.oem_name, n.oem_name) as oem_name,
-       coalesce(
-         substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
-         substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')
-       ) as str_rejection_msg,
-       count(*)
-from claimreversesyncdtls r
-left join claimintimationdtls c on c.ins_claim_no = r.ins_claim_no
-left join nonoemintimationdtls n on n.ins_claim_no = r.ins_claim_no
-where r.settlement_request is not null
-group by 1, 2
-order by 1, 3 desc;
+git branch -m Developer/developer-0.0.1-08.12.2026-RenewalLeadDetailsFix
+git push -u origin Developer/developer-0.0.1-08.12.2026-RenewalLeadDetailsFix
