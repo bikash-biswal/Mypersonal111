@@ -1,11 +1,1 @@
-SELECT
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NULL) AS pending,
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
-                                             AND r.settlement_response IS NULL) AS success,
-  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
-                                             AND r.settlement_response IS NOT NULL) AS failed,
-  COUNT(DISTINCT r.visof_claim_no) AS total
-FROM claimreversesyncdtls r
-WHERE EXISTS (SELECT 1 FROM claimintimationdtls c
-              WHERE c.visof_claim_no = r.visof_claim_no
-                AND UPPER(c.oem_name) = 'MARUTI');
+git push -u origin fix/PMC-5982-renewal-lead-details
