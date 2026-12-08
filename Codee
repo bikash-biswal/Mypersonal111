@@ -41,3 +41,17 @@ ORDER BY day;
 
 
 SELECT DISTINCT bucket FROM Renewal_System.dispositions;
+
+
+
+SELECT ldd.leaddetail_id,
+       MAX(CASE WHEN d.bucket IN ('Lost','Converted') THEN ldd.created_at END) AS last_closed,
+       MAX(CASE WHEN d.bucket = 'NC' THEN ldd.created_at END) AS last_nc,
+       SUM(CASE WHEN d.bucket = 'NC' THEN 1 ELSE 0 END) AS nc_count
+FROM Renewal_System.lead_disposition_details ldd
+JOIN Renewal_System.dispositions d ON d.id = ldd.disposition_id
+WHERE ldd.created_at >= '2026-11-01'
+GROUP BY ldd.leaddetail_id
+HAVING last_closed IS NOT NULL AND last_nc > last_closed
+ORDER BY nc_count DESC
+LIMIT 20;
