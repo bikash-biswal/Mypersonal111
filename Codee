@@ -1,3 +1,7 @@
-SELECT table_schema
-FROM information_schema.tables
-WHERE table_name = 'dailer_nc_data';
+SELECT lead_id, COUNT(*) AS nc_count
+FROM Renewal_System.dailer_nc_data
+WHERE created_date_time >= '2026-11-01'
+GROUP BY lead_id
+HAVING nc_count > 1
+ORDER BY nc_count DESC
+LIMIT 20;
