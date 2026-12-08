@@ -39,3 +39,10 @@ FROM claimreversesyncdtls r
 WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
   AND r.last_updated_timestamp >= '2026-12-08 21:55'
 ORDER BY r.last_updated_timestamp DESC;
+-------------------------------------------------
+
+
+
+SELECT now() AS db_time,
+       MAX(last_updated_timestamp) AS last_update
+FROM claimreversesyncdtls;
