@@ -1,1 +1,11 @@
- LMS repo par push karte waqt 403 (write access nahi) aa raha hai. Aapko write access kaise mila tha? Process kya hai?
+SELECT c.oem_name,
+  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NULL) AS pending,
+  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
+                                             AND r.settlement_response IS NULL) AS success,
+  COUNT(DISTINCT r.visof_claim_no) FILTER (WHERE r.settlement_request IS NOT NULL
+                                             AND r.settlement_response IS NOT NULL) AS failed,
+  COUNT(DISTINCT r.visof_claim_no) AS total
+FROM claimreversesyncdtls r
+JOIN claimintimationdtls c ON c.visof_claim_no = r.visof_claim_no
+GROUP BY c.oem_name
+ORDER BY c.oem_name;
