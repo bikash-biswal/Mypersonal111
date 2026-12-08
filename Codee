@@ -1,1 +1,19 @@
-https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/tree/Release/Release-1.0.1-04122026-Maruti_Changes
+Maruti Reverse Sync: RI date format fix and INVOICEDATE fallback to INSTRUMENT_DATE
+
+
+## Issue
+Maruti reverse sync claims were stuck at CLAIM_ASSESSMENT (Incident: IM712179).
+
+## Root cause
+1. ADG started sending REINSPECTION_DATE without time, so date parsing failed.
+2. INVOICEDATE was null for some claims, so the settlement request was not sent.
+
+## Fix
+1. REINSPECTION_DATE is now parsed with the d/M/uuuu format.
+2. If INVOICEDATE is null, INSTRUMENT_DATE is sent (business request).
+
+## Files changed
+- ADGProcedureCall.java (Maruti reverse sync only; other OEMs not affected)
+
+## Testing
+- Date parsing tested locally with sample values.
