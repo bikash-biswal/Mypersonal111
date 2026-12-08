@@ -1,2 +1,1 @@
-git branch -m Developer/developer-0.0.1-08.12.2026-RenewalLeadDetailsFix
-git push -u origin Developer/developer-0.0.1-08.12.2026-RenewalLeadDetailsFix
+git --no-pager log origin/Developer/developer-0.0.1-08.12.2026-RenewalLeadDetailsFix --oneline -1
