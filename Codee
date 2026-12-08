@@ -38,3 +38,6 @@ FROM Renewal_System.dailer_nc_data
 WHERE lead_id = 1900704
 GROUP BY day
 ORDER BY day;
+
+
+SELECT DISTINCT bucket FROM Renewal_System.dispositions;
