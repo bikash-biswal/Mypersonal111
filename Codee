@@ -1,7 +1,24 @@
-SELECT lead_id, COUNT(*) AS nc_count
+SELECT id, product_lead_id, insurance_vertical_id, lead_process_status,
+       lead_disposition_id, lead_sub_disposition_id
+FROM Renewal_System.lead_details
+WHERE id = 1900704;
+
+
+-------------------------
+
+SELECT *
 FROM Renewal_System.dailer_nc_data
-WHERE created_date_time >= '2026-11-01'
-GROUP BY lead_id
-HAVING nc_count > 1
-ORDER BY nc_count DESC
+WHERE lead_id = 1900704
+ORDER BY id DESC
 LIMIT 20;
+
+
+-------------------------
+
+SELECT ldd.*, d.bucket, sd.label
+FROM Renewal_System.lead_disposition_details ldd
+LEFT JOIN Renewal_System.dispositions d ON d.id = ldd.disposition_id
+LEFT JOIN Renewal_System.sub_dispositions sd ON sd.id = ldd.sub_disposition_id
+WHERE ldd.leaddetail_id = 1900704
+ORDER BY ldd.id
+LIMIT 50;
