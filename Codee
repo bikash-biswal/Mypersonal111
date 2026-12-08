@@ -1,9 +1,9 @@
 select count(*) ,
-(xpath(
-        '//*[local-name()="RejectionMsg"]/text()',
-        r.payment_details_response_xml
-    ))[1]::text AS str_rejection_msg
-   from claimreversesyncdtls r
-   where r.ins_claim_no in (select ins_claim_no from nonoemintimationdtls where oem_name like '%MAHINDRA%')
-     and r.payment_details_response_xml is not null
+  coalesce(
+    substring(r.settlement_response::text from 'RejectionMsg[^>]*>([^<]*)<'),
+    substring(r.settlement_response::text from '"RejectionMsg"\s*:\s*"([^"]*)"')
+  ) AS str_rejection_msg
+from claimreversesyncdtls r
+where r.settlement_request is not null
+  and r.ins_claim_no in (select ins_claim_no from nonoemintimationdtls where oem_name like '%MAHINDRA%')
 group by str_rejection_msg;
