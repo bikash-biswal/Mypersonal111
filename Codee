@@ -28,3 +28,14 @@ WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE 
 
 -------------------------------------
 https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/tree/Release/Release-1.0.1-04122026-Maruti_Changes
+-----------------------------------------
+SELECT r.visof_claim_no, r.claim_status,
+       r.reinspection_request::text AS ri_req,
+       LEFT(r.reinspection_response::text, 200) AS ri_resp,
+       r.settlement_request::text AS settle_req,
+       LEFT(r.settlement_response::text, 200) AS settle_resp,
+       r.last_updated_timestamp
+FROM claimreversesyncdtls r
+WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
+  AND r.last_updated_timestamp >= '2026-12-08 21:55'
+ORDER BY r.last_updated_timestamp DESC;
