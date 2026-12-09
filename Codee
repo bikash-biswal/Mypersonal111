@@ -173,6 +173,16 @@ Brijesh bhai, Maruti release branch Prod re deploy heigala. Ebe main ku PR raise
 
 
 Haan bhai, repo re master nahi, main branch achhi. Main ku PR raise karuchi, link pathauchi
+--------------------
+            // Do not update NC for already disposed leads (Lost / Converted / Follow Up)
+            String currentBucket = dialerNcDataRepository.findCurrentBucketByLeadId(dialerNcData.getLeadId());
+            if (currentBucket != null
+                    && (currentBucket.equalsIgnoreCase("Lost")
+                        || currentBucket.equalsIgnoreCase("Converted")
+                        || currentBucket.equalsIgnoreCase("Follow Up"))) {
+                logger.info("Lead {} already in '{}' bucket, skipping NC update", dialerNcData.getLeadId(), currentBucket);
+                return 1;
+            }
 
 
 
