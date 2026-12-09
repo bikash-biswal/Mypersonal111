@@ -99,6 +99,13 @@ WHERE d.bucket IN ('Lost', 'Follow Up', 'Converted')
 LIMIT 10;
 
 
+SELECT d.bucket, ld.lead_process_status, ld.lead_disposition_id, COUNT(*) AS total
+FROM Renewal_System.lead_details ld
+JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+WHERE d.bucket IN ('Lost', 'Converted', 'Follow Up')
+GROUP BY d.bucket, ld.lead_process_status, ld.lead_disposition_id;
+
+
 
 Hi Saurav, yes, the changes were deployed to Prod yesterday
 
