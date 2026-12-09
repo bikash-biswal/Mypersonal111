@@ -43,6 +43,20 @@ ORDER BY r.last_updated_timestamp DESC;
 
 
 
+
+
+
+
+
+
+
+
+
+
+https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pulls
+
+
+
 SELECT now() AS db_time,
        MAX(last_updated_timestamp) AS last_update
 FROM claimreversesyncdtls;
