@@ -195,6 +195,12 @@ git commit -m "PMC-5909: skip NC update for already disposed leads (Lost/Convert
 
 git push -u origin Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
 
+git --no-pager show --stat
+
+git --no-pager show
+
+git push -u origin Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
+
 
 
 
