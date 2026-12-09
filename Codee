@@ -202,6 +202,29 @@ git --no-pager show
 git push -u origin Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
 
 
+is:pr is:merged base:main
+
+is:pr is:merged base:master
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
