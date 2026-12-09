@@ -41,6 +41,8 @@ git --no-pager show --stat origin/Developer/developer-0.0.1-09.12.2026-DisposedL
 
 git status
 
+git --no-pager show 2ed2cc7
+
 
 
 
