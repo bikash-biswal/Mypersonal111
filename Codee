@@ -191,6 +191,13 @@ git add src/main/java/com/lgi/lms/repository/DialerNcDataRepository.java src/mai
 git --no-pager diff --cached --stat
 
 
+git commit -m "PMC-5909: skip NC update for already disposed leads (Lost/Converted/Follow Up)"
+
+git push -u origin Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
+
+
+
+
 
 
 
