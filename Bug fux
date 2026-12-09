@@ -137,6 +137,9 @@ class DialerNcDataServiceImplTest {
     }
 }
 
+-----------------
+test -Dtest=DialerNcDataServiceImplTest
+
 
 
 
