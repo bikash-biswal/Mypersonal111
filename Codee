@@ -74,3 +74,30 @@ https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pulls
 SELECT now() AS db_time,
        MAX(last_updated_timestamp) AS last_update
 FROM claimreversesyncdtls;
+
+
+
+SELECT pm.id AS policy_master_id, pm.lead_id, ld.id AS lead_details_id,
+       ld.lead_process_status, ld.lead_disposition_id, ld.lead_sub_disposition_id
+FROM Renewal_System.policy_master pm
+JOIN Renewal_System.lead_details ld ON ld.product_lead_id = pm.id
+WHERE pm.lead_id = 1791708522;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
