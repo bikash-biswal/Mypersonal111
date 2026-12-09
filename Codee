@@ -91,6 +91,12 @@ WHERE ldd.leaddetail_id = 1843213
   AND ldd.created_at >= '2026-10-13 09:00:00'
 ORDER BY ldd.id
 LIMIT 20;
+---------------------------------------------------
+SELECT ld.id, ld.lead_process_status, ld.lead_disposition_id, d.bucket
+FROM Renewal_System.lead_details ld
+JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+WHERE d.bucket IN ('Lost', 'Follow Up', 'Converted')
+LIMIT 10;
 
 
 
