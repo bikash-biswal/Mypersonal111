@@ -131,6 +131,16 @@ Smriti, 5909 ka fix bana raha hoon. Lead agar pehle se Lost, Converted ya Follow
         return result.isEmpty() ? null : result.get(0);
     }
 
+    // Get the current disposition bucket of the lead (Lost / Follow Up / Converted / NC ...)
+    @Override
+    public String findCurrentBucketByLeadId(Long leadId) {
+        String sql = "SELECT d.bucket FROM lead_details ld "
+                   + "LEFT JOIN dispositions d ON d.id = ld.lead_disposition_id "
+                   + "WHERE ld.id = ?";
+        List<String> result = jdbcTemplate.queryForList(sql, String.class, leadId);
+        return result.isEmpty() ? null : result.get(0);
+    }
+
 
 
 
