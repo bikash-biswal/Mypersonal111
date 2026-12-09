@@ -142,6 +142,32 @@ Smriti, 5909 ka fix bana raha hoon. Lead agar pehle se Lost, Converted ya Follow
     }
 
 
+---------------------------------------------
+
+Deployment Confirmation: Maruti Reverse Sync (OEM Claim Status) Fix | IM712179
+Hi Saurav,
+
+The Maruti Reverse Sync (OEM claim status) fix was deployed to Production on 08-Dec-2026 at 9:40 PM.
+
+Incident: IM712179
+Release branch: Release/Release-1.0.1-04122026-Maruti_Changes
+
+Changes deployed:
+1. Re-inspection date: handled the new date format from ADG (date without time), which was causing claims to get stuck at CLAIM_ASSESSMENT.
+2. Invoice date: if INVOICEDATE is null, INSTRUMENT_DATE is now sent in the settlement request, as requested.
+
+Post-deployment check:
+- Claims service started successfully and logs look fine.
+- Stuck claims at CLAIM_ASSESSMENT: 509 before deployment, XXX now.
+
+Note: Cases where the ADG status is not "Paid" are a GC-side issue and are not covered by this fix.
+
+Please verify from your side and let us know if any claims are still stuck.
+
+Regards,
+Rakesh Kumar Sahu
+
+
 
 
 
