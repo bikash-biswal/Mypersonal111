@@ -34,7 +34,12 @@ Fix: dialer ka NC aane par agar lead pehle se Lost, Converted ya Follow Up mein 
 
 
 
+----------------------------------------------------------------
+git --no-pager log --oneline -1 origin/Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
 
+git --no-pager show --stat origin/Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
+
+git status
 
 
 
