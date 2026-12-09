@@ -207,6 +207,24 @@ is:pr is:merged base:main
 is:pr is:merged base:master
 
 
+## Issue
+Maruti reverse sync claims were stuck at CLAIM_ASSESSMENT (Incident: IM712179).
+
+## Root cause
+1. ADG started sending REINSPECTION_DATE without time, so date parsing failed.
+2. INVOICEDATE was null for some claims, so the settlement request was not sent.
+
+## Fix
+1. REINSPECTION_DATE is now parsed with the d/M/uuuu format.
+2. If INVOICEDATE is null, INSTRUMENT_DATE is sent (business request).
+
+## Files changed
+- ADGProcedureCall.java (Maruti reverse sync only)
+
+## Deployment
+Deployed to Production on 08-Dec-2026 (9:40 PM).
+
+
 
 
 
