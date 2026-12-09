@@ -82,6 +82,15 @@ SELECT pm.id AS policy_master_id, pm.lead_id, ld.id AS lead_details_id,
 FROM Renewal_System.policy_master pm
 JOIN Renewal_System.lead_details ld ON ld.product_lead_id = pm.id
 WHERE pm.lead_id = 1791708522;
+---------------------------------------
+SELECT ldd.id, d.bucket, sd.label, ldd.telecaller_user_id, ldd.created_at
+FROM Renewal_System.lead_disposition_details ldd
+LEFT JOIN Renewal_System.dispositions d ON d.id = ldd.disposition_id
+LEFT JOIN Renewal_System.sub_dispositions sd ON sd.id = ldd.sub_disposition_id
+WHERE ldd.leaddetail_id = 1843213
+  AND ldd.created_at >= '2026-10-13 09:00:00'
+ORDER BY ldd.id
+LIMIT 20;
 
 
 
