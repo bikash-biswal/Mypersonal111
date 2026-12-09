@@ -26,3 +26,8 @@ PMC-5909: Skip NC update for already disposed leads (Lost/Converted/Follow Up)
 **Note:** Existing wrongly updated leads need data correction separately. Dialer repeat calls to be checked with dialer team.
 
 6. Reviewer: ⚙️ → Smriti → Smriti-Sinha_lmig
+-----------------------------------------------------------------------
+5909 ka PR raise kar diya hai, aapko reviewer daala hai. Please review kar lijiye:
+[PR ka link]
+
+Fix: dialer ka NC aane par agar lead pehle se Lost, Converted ya Follow Up mein hai, to LMS usko nahi chhedega. Lead jahan hai wahin rahegi aur NC record nahi banega. 3 files mein change hai
