@@ -45,6 +45,97 @@ git --no-pager show 2ed2cc7
 
 
 DialerNcDataServiceImplTest
+---------------------------------------------
+package com.lgi.lms.service.impl;
+
+import com.lgi.lms.model.DialerNcData;
+import com.lgi.lms.repository.DialerNcDataRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class DialerNcDataServiceImplTest {
+
+    @Mock
+    private DialerNcDataRepository dialerNcDataRepository;
+
+    @InjectMocks
+    private DialerNcDataServiceImpl dialerNcDataService;
+
+    private DialerNcData ncData() {
+        DialerNcData data = new DialerNcData();
+        data.setLeadId(1843213L);
+        data.setSubDisposition("Ringing");
+        return data;
+    }
+
+    @Test
+    void lostLead_shouldSkipNcUpdate() {
+        when(dialerNcDataRepository.findCurrentBucketByLeadId(1843213L)).thenReturn("Lost");
+
+        int result = dialerNcDataService.saveDialerNcData(ncData());
+
+        assertEquals(1, result);
+        verify(dialerNcDataRepository, never()).updateNCDispositionInLeadDetail(any(), any(), any());
+        verify(dialerNcDataRepository, never()).updateNCDispositionInPolicymaster(any(), any(), any());
+        verify(dialerNcDataRepository, never()).save(any());
+    }
+
+    @Test
+    void followUpLead_shouldSkipNcUpdate() {
+        when(dialerNcDataRepository.findCurrentBucketByLeadId(1843213L)).thenReturn("Follow Up");
+
+        int result = dialerNcDataService.saveDialerNcData(ncData());
+
+        assertEquals(1, result);
+        verify(dialerNcDataRepository, never()).updateNCDispositionInLeadDetail(any(), any(), any());
+        verify(dialerNcDataRepository, never()).save(any());
+    }
+
+    @Test
+    void convertedLead_shouldSkipNcUpdate() {
+        when(dialerNcDataRepository.findCurrentBucketByLeadId(1843213L)).thenReturn("Converted");
+
+        int result = dialerNcDataService.saveDialerNcData(ncData());
+
+        assertEquals(1, result);
+        verify(dialerNcDataRepository, never()).save(any());
+    }
+
+    @Test
+    void freshLead_shouldUpdateNcAsBefore() {
+        when(dialerNcDataRepository.findCurrentBucketByLeadId(1843213L)).thenReturn("Fresh");
+
+        Map<String, Integer> ids = new HashMap<>();
+        ids.put("verticalId", 1);
+        ids.put("policyMasterId", 2687596);
+        ids.put("insuranceVerticalId", 1);
+        when(dialerNcDataRepository.findVerticalByLeadId(1843213L)).thenReturn(ids);
+
+        Map<String, Integer> dispo = new HashMap<>();
+        dispo.put("dispositionId", 10);
+        dispo.put("subDispositionId", 56);
+        when(dialerNcDataRepository.checkDispoAndSubDispo(1, "Ringing")).thenReturn(dispo);
+
+        when(dialerNcDataRepository.save(any())).thenReturn(1);
+
+        int result = dialerNcDataService.saveDialerNcData(ncData());
+
+        assertEquals(1, result);
+        verify(dialerNcDataRepository).updateNCDispositionInLeadDetail(1843213L, 10, 56);
+        verify(dialerNcDataRepository).save(any());
+    }
+}
 
 
 
