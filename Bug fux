@@ -1,7 +1,28 @@
-hy this is bug fixx 
-SELECT
-    TABLE_SCHEMA,
-    TABLE_NAME,
-    COLUMN_NAME
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE COLUMN_NAME LIKE '%claim%';
+Ab PR banao
+
+1. Ye link browser mein kholo:
+
+https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pull/new/Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
+
+2. Base badlo: base: master par click karo, release-0.0.2-01.12.26 search karo, aur Release/release-0.0.2-01.12.26-DispositionListChanges chuno.
+
+3. Check karo: neeche 1 commit, 3 files changed dikhna chahiye.
+
+4. Title:
+
+PMC-5909: Skip NC update for already disposed leads (Lost/Converted/Follow Up)
+
+5. Description:
+
+**Issue:** Lost / Follow Up leads were moving to NC bucket and multiple NC entries were getting created for lost cases, resulting in incorrect report.
+
+**Root cause:** DialerNcDataServiceImpl.saveDialerNcData updates lead disposition to NC and lead_process_status to 'Qualified' (and inserts NC rows) without checking the current lead status. So when the dialer sends NC for an already disposed lead, the lead gets reopened.
+
+**Fix:**
+1. DialerNcDataRepository / Impl: added findCurrentBucketByLeadId (gets current disposition bucket of the lead)
+2. DialerNcDataServiceImpl.saveDialerNcData: if lead is already in Lost / Converted / Follow Up bucket, skip NC update and return success
+
+**Build:** mvn clean compile - BUILD SUCCESS
+**Note:** Existing wrongly updated leads need data correction separately. Dialer repeat calls to be checked with dialer team.
+
+6. Reviewer: ⚙️ → Smriti → Smriti-Sinha_lmig
