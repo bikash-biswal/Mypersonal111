@@ -1,1 +1,32 @@
 unit test bhi local par chalaya: Lost, Follow Up, Converted leads par NC skip ho raha hai, aur normal lead par NC pehle jaisa save ho raha hai. 4/4 tests pass. Test file PR mein add karun kya?
+
+
+(SELECT ld.id, d.bucket
+ FROM Renewal_System.lead_details ld
+ JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+ WHERE d.bucket = 'Lost' LIMIT 1)
+UNION ALL
+(SELECT ld.id, d.bucket
+ FROM Renewal_System.lead_details ld
+ JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+ WHERE d.bucket = 'Follow Up' LIMIT 1)
+UNION ALL
+(SELECT ld.id, d.bucket
+ FROM Renewal_System.lead_details ld
+ JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+ WHERE d.bucket = 'Fresh' LIMIT 1);
+
+
+-----------------------------------------
+
+
+SELECT d.bucket
+FROM Renewal_System.lead_details ld
+LEFT JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+WHERE ld.id = <id>;
+
+--------------------------
+SELECT d.bucket
+FROM Renewal_System.lead_details ld
+LEFT JOIN Renewal_System.dispositions d ON d.id = ld.lead_disposition_id
+WHERE ld.id = 999999999;
