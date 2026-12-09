@@ -31,3 +31,18 @@ PMC-5909: Skip NC update for already disposed leads (Lost/Converted/Follow Up)
 [PR ka link]
 
 Fix: dialer ka NC aane par agar lead pehle se Lost, Converted ya Follow Up mein hai, to LMS usko nahi chhedega. Lead jahan hai wahin rahegi aur NC record nahi banega. 3 files mein change hai
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pull/19
