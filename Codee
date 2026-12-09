@@ -188,7 +188,7 @@ git checkout -b Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix origin/Re
 
 git add src/main/java/com/lgi/lms/repository/DialerNcDataRepository.java src/main/java/com/lgi/lms/repository/impl/DialerNcDataRepositoryImpl.java src/main/java/com/lgi/lms/service/impl/DialerNcDataServiceImpl.java
 
-
+git --no-pager diff --cached --stat
 
 
 
