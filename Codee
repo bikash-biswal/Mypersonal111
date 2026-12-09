@@ -110,6 +110,9 @@ GROUP BY d.bucket, ld.lead_process_status, ld.lead_disposition_id;
 Hi Saurav, yes, the changes were deployed to Prod yesterday
 
 
+Smriti, 5909 ka fix bana raha hoon. Lead agar pehle se Lost, Converted ya Follow Up mein hai, to dialer ka NC aane par uska status nahi badlega. Follow Up ko bhi isme rakhna hai na?
+
+
 
 
 
