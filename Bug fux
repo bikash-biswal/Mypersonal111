@@ -43,3 +43,7 @@ WHERE ld.id IN (108735, 108741, 108862, 999999999);
 ---------------------------------------
 https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pulls/@me
 
+-------------------------------------------------
+RCA & fix done. PR #19 reviewed, pending UAT deployment.
+RCA & fix done. PR #18 reviewed, pending UAT deployment.
+
