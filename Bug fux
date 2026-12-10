@@ -59,7 +59,10 @@ git checkout Release/release-0.0.2-01.12.26-DispositionListChanges
 git pull
 git checkout -b Developer/developer-0.0.1-10.12.2026-RenewalLeadAndNCFix
 
-
+----------------------
+git cherry-pick df9b4d9
+git cherry-pick 2ed2cc7
+git log --oneline -3
 
 
 
