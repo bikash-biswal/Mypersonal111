@@ -1,4 +1,12 @@
-SELECT g.visof_claim_no,
-       g.claim_intimation_response::text AS gc_intimation_resp
-FROM claimgcintegrationdtls g
-WHERE g.visof_claim_no = 'ES01795373';
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'claimgcintegrationdtls'
+ORDER BY ordinal_position;
+
+
+===========
+
+SELECT visof_claim_no,
+       LEFT(<registration_response_column>::text, 1000) AS reg_resp
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'ES01795373';
