@@ -231,7 +231,21 @@ git push -u origin Developer/developer-0.0.1-09.12.2026-DisposedLeadNCFix
 
 I've raised a LibertyGPT access request (ID: 4497299). Please approve when you get a chance. Thanks!
 
-
+=====================================================================
+SELECT oem_name, ins_policy_no, ins_claim_no, visof_claim_no,
+       claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_policy_no = '201120050126870133200000';
+=================
+SELECT nmi_id, oem_name, ins_policy_no, ins_claim_no, claim_status, status_code, status_description
+FROM nonoemintimationdtls
+WHERE ins_policy_no = '201120050126870133200000';
+=============================================
+SELECT n.visof_claim_no, n.ins_claim_no, n.claim_status,
+       g.claim_intimation_response::text AS gc_resp
+FROM claimintimationdtls n
+JOIN claimgcintegrationdtls g ON n.visof_claim_no = g.visof_claim_no
+WHERE n.ins_policy_no = '201120050126870133200000';
 
 
 
