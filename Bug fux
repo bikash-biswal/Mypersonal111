@@ -52,3 +52,21 @@ New branch Release/release-0.0.2-01.12.26-DispositionListChanges se banaun? Aur 
 
 git stash push -m "local env changes"
 git status
+
+-----------------------------------------
+git fetch origin
+git checkout Release/release-0.0.2-01.12.26-DispositionListChanges
+git pull
+git checkout -b Developer/developer-0.0.1-10.12.2026-RenewalLeadAndNCFix
+
+
+
+
+
+
+
+
+
+
+
+
