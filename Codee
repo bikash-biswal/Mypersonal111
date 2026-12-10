@@ -26,3 +26,42 @@ WHERE n.oem_name ILIKE '%MARUTI%'
   AND n.last_updated_timestamp >= now()::date - interval '3 days'
   AND (n.ins_claim_no IS NULL OR n.ins_claim_no = '')
 ORDER BY n.last_updated_timestamp DESC;
+
+==================================================
+
+SELECT oem_name, ins_policy_no, visof_claim_no, ins_claim_no,
+       claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE oem_name ILIKE '%MARUTI%'
+  AND last_updated_timestamp >= now()::date - interval '3 days'
+  AND (ins_claim_no IS NULL OR TRIM(ins_claim_no) = '')
+ORDER BY last_updated_timestamp DESC;
+
+================================================================
+
+SELECT claim_status, COUNT(*) AS total
+FROM claimintimationdtls
+WHERE oem_name ILIKE '%MARUTI%'
+  AND last_updated_timestamp >= now()::date - interval '3 days'
+  AND (ins_claim_no IS NULL OR TRIM(ins_claim_no) = '')
+GROUP BY claim_status
+ORDER BY total DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
