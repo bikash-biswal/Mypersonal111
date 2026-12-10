@@ -99,6 +99,8 @@ Hi Atharva, I need access to LibertyGPT. Could you please help me get it, or let
 -------------------
 git stash push -m "local env changes"
 mvn clean compile
+----------------
+./mvnw clean compile
 
 
 
