@@ -55,6 +55,16 @@ WHERE oem_name ILIKE '%MARUTI%'
   AND ins_claim_no IS NOT NULL
   AND TRIM(ins_claim_no) <> ''
 ORDER BY last_updated_timestamp DESC;
+=================================================
+==================================================
+=====================================
+SELECT
+  COUNT(*) FILTER (WHERE r.reinspection_request IS NOT NULL) AS ri_sent_after_deploy,
+  COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL)   AS settlement_sent_after_deploy,
+  COUNT(*) FILTER (WHERE r.settlement_request::text ILIKE '%invoiceDate%null%') AS invoice_null_still
+FROM claimreversesyncdtls r
+WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
+  AND r.last_updated_timestamp >= '2026-12-08 21:40';
 
 
 
