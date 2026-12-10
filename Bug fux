@@ -106,6 +106,84 @@ mvn clean compile
 
 ./mvnw test -Dtest=DialerNcDataServiceImplTest
 
+---------------------------------------------------------
+--------------------------------------------------
+PolicyMasterRepositoryImplTest
+
+------------
+package com.lgi.lms.repository.impl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.PreparedStatementCreator;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
+
+@ExtendWith(MockitoExtension.class)
+class PolicyMasterRepositoryImplTest {
+
+    @Mock
+    private JdbcTemplate jdbcTemplate;
+
+    @InjectMocks
+    private PolicyMasterRepositoryImpl policyMasterRepository;
+
+    private PolicySaveCustomerPortal buildRequest() {
+        PolicySaveCustomerPortal request = new PolicySaveCustomerPortal();
+        request.setId(101L);
+        request.setLeadVerticalId(VerticalIdConstants.D2C_VERTICAL_ID);
+        return request;
+    }
+
+    // Lead already exists for this policy -> return existing id, no insert
+    @Test
+    void createLead_existingLead_returnsExistingIdAndSkipsInsert() {
+        when(jdbcTemplate.queryForList(anyString(), eq(Integer.class), any(), any()))
+                .thenReturn(List.of(555));
+
+        Integer result = policyMasterRepository.createLeadForCustomerPortal(buildRequest(), 2);
+
+        assertEquals(555, result);
+        verify(jdbcTemplate, never()).update(any(PreparedStatementCreator.class), any(KeyHolder.class));
+    }
+
+    // No lead for this policy -> insert runs as before
+    @Test
+    void createLead_noExistingLead_insertsNewLead() {
+        when(jdbcTemplate.queryForList(anyString(), eq(Integer.class), any(), any()))
+                .thenReturn(Collections.emptyList());
+
+        doAnswer(invocation -> {
+            GeneratedKeyHolder keyHolder = invocation.getArgument(1);
+            keyHolder.getKeyList().add(Map.of("id", 999));
+            return 1;
+        }).when(jdbcTemplate).update(any(PreparedStatementCreator.class), any(KeyHolder.class));
+
+        Integer result = policyMasterRepository.createLeadForCustomerPortal(buildRequest(), 2);
+
+        assertEquals(999, result);
+        verify(jdbcTemplate, times(1)).update(any(PreparedStatementCreator.class), any(KeyHolder.class));
+    }
+}
+
 
 
 
