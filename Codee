@@ -1,13 +1,50 @@
+SELECT oem_name, ins_policy_no, ins_claim_no, visof_claim_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_policy_no = '201120050126870133200000';
+
+Bolna: "Status is CLAIM_REGISTERED and the VISoF claim number is there, but ins_claim_no is empty."
+
+Query 2: Maruti ko gaya intimation response
+
+sql
+SELECT visof_claim_no, claim_intimation_response::text
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'ES01795373';
+
+Bolna: "Intimation was successful (WS00), but claimNo was blank."
+
+Query 3: GC ke saare steps
+
+sql
+SELECT visof_claim_no, ins_claim_no, claim_status,
+       gc_claim_validation_response_xml   IS NOT NULL AS validation_done,
+       gc_claim_intimation_response_xml   IS NOT NULL AS intimation_done,
+       gc_claim_estimation_response_xml   IS NOT NULL AS estimation_done,
+       gc_claim_registration_response_xml IS NOT NULL AS registration_done
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'ES01795373';
+
+Bolna: "Validation, intimation and registration were called. Estimation response is not there."
+
+Query 4: Registration response mein claim number
+
+sql
 SELECT m[1] AS tag, m[2] AS value
 FROM claimgcintegrationdtls,
      regexp_matches(gc_claim_registration_response_xml::text,
                     '<(\w*[Cc]laim[Nn](?:o|umber)\w*)>([^<]*)<', 'g') AS m
 WHERE visof_claim_no = 'ES01795373';
-------------------------
 
+Bolna: "In GC's registration response, claimNo and all claim number tags are empty. Only OEMVISoFClaimNo is returned."
+
+Query 5: GC ka error (sabse important)
+
+sql
 SELECT m[1] AS tag, m[2] AS value
 FROM claimgcintegrationdtls,
      regexp_matches(gc_claim_registration_response_xml::text,
                     '<(\w*(?:[Ee]rror|[Ff]ault|[Ss]tatus|[Mm]essage|[Ss]uccess)\w*)>([^<]*)<', 'g') AS m
 WHERE visof_claim_no = 'ES01795373'
   AND m[2] <> '';
+
+Bolna: "GC returned messageType ERROR, messageID 10021, source Claim Registration. That's why the claim number was not generated."
