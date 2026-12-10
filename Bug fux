@@ -102,6 +102,10 @@ mvn clean compile
 ----------------
 ./mvnw clean compile
 
+-----------------
+
+./mvnw test -Dtest=DialerNcDataServiceImplTest
+
 
 
 
