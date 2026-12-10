@@ -77,6 +77,17 @@ https://github.com/lmigtech/intl-apac-in-gha-lms-webservice-api/pull/new/Develop
 
 Release/release-0.0.2-01.12.26-DispositionListChanges
 
+------------------------------------------------------------------
+PMC-5982 & PMC-5909: Renewal lead fetch fix and skip NC update for disposed leads
+
+2. Description box mein ye paste karo:
+
+PMC-5982: Fixed "Failed to fetch lead policy details" for renewal leads. Added ORDER BY id DESC LIMIT 1 in lead fetch queries and duplicate check before creating a renewal lead.
+
+PMC-5909: Skip NC update for leads already in Lost / Follow Up / Converted bucket.
+
+Combines PR #18 and #19.
+
 
 
 
