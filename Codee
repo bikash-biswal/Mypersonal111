@@ -1,3 +1,5 @@
-SELECT gc_claim_registration_response_xml::text AS reg_resp
-FROM claimgcintegrationdtls
+SELECT m[1] AS tag, m[2] AS value
+FROM claimgcintegrationdtls,
+     regexp_matches(gc_claim_registration_response_xml::text,
+                    '<(\w*[Cc]laim[Nn](?:o|umber)\w*)>([^<]*)<', 'g') AS m
 WHERE visof_claim_no = 'ES01795373';
