@@ -1,12 +1,12 @@
-SELECT column_name, data_type
-FROM information_schema.columns
-WHERE table_name = 'claimgcintegrationdtls'
-ORDER BY ordinal_position;
-
-
-===========
-
-SELECT visof_claim_no,
-       LEFT(<registration_response_column>::text, 1000) AS reg_resp
+SELECT visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp,
+       gc_claim_validation_response_xml   IS NOT NULL AS validation_done,
+       gc_claim_intimation_response_xml   IS NOT NULL AS intimation_done,
+       gc_claim_estimation_response_xml   IS NOT NULL AS estimation_done,
+       gc_claim_registration_request_xml  IS NOT NULL AS registration_sent,
+       gc_claim_registration_response_xml IS NOT NULL AS registration_done,
+       (xpath('//*[local-name()="RejectionMsg"]/text()', gc_claim_validation_response_xml))[1]::text   AS validation_reject,
+       (xpath('//*[local-name()="RejectionMsg"]/text()', gc_claim_intimation_response_xml))[1]::text   AS intimation_reject,
+       (xpath('//*[local-name()="RejectionMsg"]/text()', gc_claim_estimation_response_xml))[1]::text   AS estimation_reject,
+       (xpath('//*[local-name()="RejectionMsg"]/text()', gc_claim_registration_response_xml))[1]::text AS registration_reject
 FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'ES01795373';
