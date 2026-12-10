@@ -182,7 +182,10 @@ class PolicyMasterRepositoryImplTest {
         assertEquals(999, result);
         verify(jdbcTemplate, times(1)).update(any(PreparedStatementCreator.class), any(KeyHolder.class));
     }
+
 }
+-------------------------------
+./mvnw test -Dtest=PolicyMasterRepositoryImplTest
 
 
 
