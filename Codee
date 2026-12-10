@@ -67,6 +67,13 @@ WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE 
   AND r.last_updated_timestamp >= '2026-12-08 21:40';
 
 
+==========================================
+SELECT COUNT(*) AS stuck
+FROM claimreversesyncdtls r
+WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
+  AND r.claim_status = 'CLAIM_ASSESSMENT'
+  AND (r.reinspection_request IS NULL OR r.settlement_request IS NULL);
+
 
 
 
