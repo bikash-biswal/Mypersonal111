@@ -64,6 +64,9 @@ git cherry-pick df9b4d9
 git cherry-pick 2ed2cc7
 git log --oneline -3
 
+----
+git diff --stat origin/Release/release-0.0.2-01.12.26-DispositionListChanges
+
 
 
 
