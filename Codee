@@ -21,3 +21,16 @@ SELECT gc_claim_validation_request_xml::text    AS validation_req,
        gc_claim_registration_response_xml::text AS registration_resp
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
+==========================================
+SELECT claim_input_request               IS NOT NULL AS oem_req,
+       claim_intimation_response         IS NOT NULL AS oem_resp,
+       gc_claim_validation_request_xml   IS NOT NULL AS val_req,
+       gc_claim_validation_response_xml  IS NOT NULL AS val_resp,
+       gc_claim_intimation_request_xml   IS NOT NULL AS int_req,
+       gc_claim_intimation_response_xml  IS NOT NULL AS int_resp,
+       gc_claim_estimation_request_xml   IS NOT NULL AS est_req,
+       gc_claim_estimation_response_xml  IS NOT NULL AS est_resp,
+       gc_claim_registration_request_xml IS NOT NULL AS reg_req,
+       gc_claim_registration_response_xml IS NOT NULL AS reg_resp
+FROM claimgcintegrationdtls
+WHERE cgid_id = 119425;
