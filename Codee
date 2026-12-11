@@ -34,3 +34,5 @@ SELECT claim_input_request               IS NOT NULL AS oem_req,
        gc_claim_registration_response_xml IS NOT NULL AS reg_resp
 FROM claimgcintegrationdtls
 WHERE cgid_id = 119425;
+======================
+SELECT <column>::text FROM claimgcintegrationdtls WHERE cgid_id = 119425;
