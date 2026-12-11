@@ -94,3 +94,31 @@ SELECT cgid_id, visof_claim_no, ins_claim_no, claim_status, last_updated_timesta
 FROM claimgcintegrationdtls
 WHERE ins_policy_no = '202520040125850112200000'
 ORDER BY last_updated_timestamp DESC;
+
+================================================================================================
+SELECT (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()',
+              gc_claim_registration_response_xml))[1]::text AS reg_msg
+FROM claimgcintegrationdtls
+WHERE cgid_id = 116050;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
