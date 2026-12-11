@@ -36,3 +36,19 @@ FROM claimgcintegrationdtls
 WHERE cgid_id = 119425;
 ======================
 SELECT <column>::text FROM claimgcintegrationdtls WHERE cgid_id = 119425;
+
+====================================================================================================
+=====================================================================================================
+SELECT f.file_name, f.content
+FROM claimgcintegrationdtls g,
+LATERAL (VALUES
+  ('1_OEM_Request.json',            g.claim_input_request::text),
+  ('2_OEM_Response.json',           g.claim_intimation_response::text),
+  ('3_GC_Validation_Request.xml',   g.gc_claim_validation_request_xml::text),
+  ('4_GC_Validation_Response.xml',  g.gc_claim_validation_response_xml::text),
+  ('5_GC_Intimation_Request.xml',   g.gc_claim_intimation_request_xml::text),
+  ('6_GC_Intimation_Response.xml',  g.gc_claim_intimation_response_xml::text),
+  ('7_GC_Registration_Request.xml', g.gc_claim_registration_request_xml::text),
+  ('8_GC_Registration_Response.xml',g.gc_claim_registration_response_xml::text)
+) AS f(file_name, content)
+WHERE g.cgid_id = 119425;
