@@ -109,6 +109,15 @@ FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'ES01795373';
 
 
+====================================================
+SELECT visof_claim_no, ins_claim_no, last_updated_timestamp,
+       (xpath('//*[local-name()="messageID"]/text()',   gc_claim_registration_response_xml))[1]::text AS reg_id,
+       (xpath('//*[local-name()="messageType"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_type,
+       (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_msg
+FROM claimgcintegrationdtls
+WHERE ins_policy_no = '202520040125850112200000'
+ORDER BY last_updated_timestamp DESC;
+
 
 
 
