@@ -62,3 +62,21 @@ WHERE g.cgid_id = 119425;
 6_GC_Intimation_Response.xml
 7_GC_Registration_Request.xml
 8_GC_Registration_Response.xml
+=====================================================
+Hi Saurav,
+
+Please find attached the OEM request/response and GC XMLs for claim 200104201126110275301 (VISoF: LGICSK001647):
+
+1. OEM Request and Response
+2. GC Validation Request and Response
+3. GC Intimation Request and Response
+4. GC Registration Request and Response
+
+GC Estimation was not called for this claim.
+
+The OEM response shows acknowledgment = 1 with claim number 200104201126110275301, so the claim was intimated and registered successfully.
+
+Please let me know if you need anything specific.
+
+Regards,
+Rakesh
