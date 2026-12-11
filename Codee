@@ -100,6 +100,13 @@ SELECT (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()',
               gc_claim_registration_response_xml))[1]::text AS reg_msg
 FROM claimgcintegrationdtls
 WHERE cgid_id = 116050;
+=============================================
+
+SELECT visof_claim_no, ins_claim_no,
+       (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()',
+              gc_claim_registration_response_xml))[1]::text AS reg_msg
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'ES01795373';
 
 
 
