@@ -1,96 +1,23 @@
-SELECT oem_name, ins_policy_no, visof_claim_no, ins_claim_no,
-       claim_status, last_updated_timestamp
-FROM claimintimationdtls
-WHERE oem_name ILIKE '%MARUTI%'
-  AND last_updated_timestamp >= now()::date - interval '3 days'
-ORDER BY last_updated_timestamp DESC;
-==============================================
+SELECT cgid_id, visof_claim_no, ins_policy_no, ins_claim_no, claim_status, last_updated_timestamp
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
-SELECT claim_status,
-       COUNT(*) AS total,
-       COUNT(*) FILTER (WHERE ins_claim_no IS NULL OR ins_claim_no = '') AS claim_no_missing,
-       COUNT(*) FILTER (WHERE ins_claim_no IS NOT NULL AND ins_claim_no <> '') AS claim_no_generated
-FROM claimintimationdtls
-WHERE oem_name ILIKE '%MARUTI%'
-  AND last_updated_timestamp >= now()::date - interval '3 days'
-GROUP BY claim_status
-ORDER BY total DESC;
 ======================================
 
-SELECT n.visof_claim_no, n.claim_status, n.last_updated_timestamp,
-       (xpath('//*[local-name()="messageType"]/text()', g.gc_claim_registration_response_xml))[1]::text AS msg_type,
-       (xpath('//*[local-name()="messageID"]/text()',   g.gc_claim_registration_response_xml))[1]::text AS msg_id
-FROM claimintimationdtls n
-JOIN claimgcintegrationdtls g ON n.visof_claim_no = g.visof_claim_no
-WHERE n.oem_name ILIKE '%MARUTI%'
-  AND n.last_updated_timestamp >= now()::date - interval '3 days'
-  AND (n.ins_claim_no IS NULL OR n.ins_claim_no = '')
-ORDER BY n.last_updated_timestamp DESC;
+SELECT claim_input_request::text        AS oem_request,
+       claim_intimation_response::text  AS oem_response
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
-==================================================
+===========================
 
-SELECT oem_name, ins_policy_no, visof_claim_no, ins_claim_no,
-       claim_status, last_updated_timestamp
-FROM claimintimationdtls
-WHERE oem_name ILIKE '%MARUTI%'
-  AND last_updated_timestamp >= now()::date - interval '3 days'
-  AND (ins_claim_no IS NULL OR TRIM(ins_claim_no) = '')
-ORDER BY last_updated_timestamp DESC;
-
-================================================================
-
-SELECT claim_status, COUNT(*) AS total
-FROM claimintimationdtls
-WHERE oem_name ILIKE '%MARUTI%'
-  AND last_updated_timestamp >= now()::date - interval '3 days'
-  AND (ins_claim_no IS NULL OR TRIM(ins_claim_no) = '')
-GROUP BY claim_status
-ORDER BY total DESC;
-=================================================
-SELECT oem_name, ins_policy_no, visof_claim_no, ins_claim_no,
-       claim_status, last_updated_timestamp
-FROM claimintimationdtls
-WHERE oem_name ILIKE '%MARUTI%'
-  AND last_updated_timestamp >= now()::date - interval '3 days'
-  AND ins_claim_no IS NOT NULL
-  AND TRIM(ins_claim_no) <> ''
-ORDER BY last_updated_timestamp DESC;
-=================================================
-==================================================
-=====================================
-SELECT
-  COUNT(*) FILTER (WHERE r.reinspection_request IS NOT NULL) AS ri_sent_after_deploy,
-  COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL)   AS settlement_sent_after_deploy,
-  COUNT(*) FILTER (WHERE r.settlement_request::text ILIKE '%invoiceDate%null%') AS invoice_null_still
-FROM claimreversesyncdtls r
-WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
-  AND r.last_updated_timestamp >= '2026-12-08 21:40';
-
-
-==========================================
-SELECT COUNT(*) AS stuck
-FROM claimreversesyncdtls r
-WHERE r.visof_claim_no IN (SELECT visof_claim_no FROM claimintimationdtls WHERE oem_name ILIKE '%MARUTI%')
-  AND r.claim_status = 'CLAIM_ASSESSMENT'
-  AND (r.reinspection_request IS NULL OR r.settlement_request IS NULL);
-========================================================================================================
-
-Hi Rutuja, Smriti asked me to connect with you for details on the SPP RCA and SPP-WC fixes. Could we connect for 10-15 minutes when you're free?
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+SELECT gc_claim_validation_request_xml::text    AS validation_req,
+       gc_claim_validation_response_xml::text   AS validation_resp,
+       gc_claim_intimation_request_xml::text    AS intimation_req,
+       gc_claim_intimation_response_xml::text   AS intimation_resp,
+       gc_claim_estimation_request_xml::text    AS estimation_req,
+       gc_claim_estimation_response_xml::text   AS estimation_resp,
+       gc_claim_registration_request_xml::text  AS registration_req,
+       gc_claim_registration_response_xml::text AS registration_resp
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
