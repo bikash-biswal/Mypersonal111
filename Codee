@@ -52,3 +52,13 @@ LATERAL (VALUES
   ('8_GC_Registration_Response.xml',g.gc_claim_registration_response_xml::text)
 ) AS f(file_name, content)
 WHERE g.cgid_id = 119425;
+=========================================
+====================================
+1_OEM_Request.json
+2_OEM_Response.json
+3_GC_Validation_Request.xml
+4_GC_Validation_Response.xml
+5_GC_Intimation_Request.xml
+6_GC_Intimation_Response.xml
+7_GC_Registration_Request.xml
+8_GC_Registration_Response.xml
