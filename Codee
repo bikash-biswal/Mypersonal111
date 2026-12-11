@@ -151,6 +151,32 @@ Regards,
 Rakesh
 
 
+====================
+=====================
+Hi Saurav, Debargha,
+
+There are 3 claims on policy 202520040125850112200000. The response Debargha shared (messageID 10016, SUCCESS) is from an older registered claim. The current claim is VISoF ES01795649 (11-Dec-2026):
+
+GC Validation: SUCCESS
+GC Intimation: SUCCESS (Intimated Claim Number 320040126106574)
+GC Registration: ERROR, messageID 10021: "ORA-06508: PL/SQL: could not find program unit being called"
+
+Because GC registration failed, no claim number was generated.
+
+Exact response sent to the OEM:
+{"claimDetails": {"claimNo": ""}, "statusDetails": {"statusCode": "WS00", "statusDescription": "Claim intimation successful"}}
+
+WS00 is our SOEM status code to the OEM, not a GC code. The OEM received a success status with a blank claim number, not an error.
+
+@Debargha, ORA-06508 indicates that a PL/SQL program unit called during claim registration is missing or invalid on the GC database. Could you please check this from the GC side?
+
+Screenshot from our DB for reference:
+
+[Screenshot yahan paste kariye]
+
+Regards,
+Rakesh
+
 
 
 
