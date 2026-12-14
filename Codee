@@ -21,3 +21,11 @@ FROM unnest(ARRAY[
 <<YAHAN PASTE>>
 ]) AS x(claim_no)
 WHERE NOT EXISTS (SELECT 1 FROM claimreversesyncdtls r WHERE r.ins_claim_no = x.claim_no);
+
+==================================
+SELECT n.nmi_id, n.oem_name, n.ins_claim_no, n.claim_status
+FROM nonoemintimationdtls n
+WHERE n.ins_claim_no IN (
+<<YAHAN PASTE>>
+)
+ORDER BY n.claim_status;
