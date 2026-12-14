@@ -10,3 +10,14 @@ ORDER BY 2 DESC;
 ==================
 
 ="'"&F2&"',"
+
+=========================
+
+SELECT x.claim_no,
+       EXISTS (SELECT 1 FROM claimintimationdtls c   WHERE c.ins_claim_no = x.claim_no) AS in_intimation,
+       EXISTS (SELECT 1 FROM nonoemintimationdtls n  WHERE n.ins_claim_no = x.claim_no) AS in_nonoem,
+       EXISTS (SELECT 1 FROM claimgcintegrationdtls g WHERE g.ins_claim_no = x.claim_no) AS in_gc_integration
+FROM unnest(ARRAY[
+<<YAHAN PASTE>>
+]) AS x(claim_no)
+WHERE NOT EXISTS (SELECT 1 FROM claimreversesyncdtls r WHERE r.ins_claim_no = x.claim_no);
