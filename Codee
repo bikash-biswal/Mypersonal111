@@ -59,6 +59,9 @@ ORDER BY 2 DESC;
 
 ="'"&SUBSTITUTE(E2,"'","")&"',"
 
+===================
+Hi Aadesh, 11 MIBL claims ka oem_name "MIBL" hai (nmi_id 311160–311170), isliye reverse sync inhe pick nahi kar raha. Fix kaise karein, data badlein ya code mein "MIBL" add karein? Bata do, main kar deta hoon.
+
 
 
 
