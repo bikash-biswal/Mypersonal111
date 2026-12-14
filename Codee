@@ -55,6 +55,9 @@ FROM unnest(ARRAY[
 LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = x.claim_no
 GROUP BY 1
 ORDER BY 2 DESC;
+=========================
+
+="'"&SUBSTITUTE(E2,"'","")&"',"
 
 
 
