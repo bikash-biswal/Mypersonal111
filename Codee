@@ -67,7 +67,10 @@ Hi Aadesh, stuck cases RCA: Hyundai (408) aur Maruti (75) ADG data na aane se at
 
 =======================
 Hi Aadesh, stuck cases RCA: Hyundai (408) aur Maruti (75) ADG data na aane se atke hain, jo GC side ka issue lagta hai. MIBL ke 11 claims "MIBL" oem_name ki wajah se pick nahi ho rahe. Kya hamari side kuch fix karna hai? Bata do, main kar deta hoon.
-
+============================================
+fields @timestamp, @logStream, @message
+| sort @timestamp asc
+| limit 200
 
 
 
