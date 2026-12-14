@@ -1,9 +1,6 @@
-SELECT COALESCE(r.claim_status, 'NOT IN REVERSE SYNC TABLE') AS status,
-       COUNT(*) AS claims,
-       COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL) AS settlement_sent
-FROM unnest(ARRAY[
-<<YAHAN PASTE>>
-]) AS x(claim_no)
-LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = x.claim_no
-GROUP BY 1
-ORDER BY 2 DESC;
+SELECT cgid_id, visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp,
+       (xpath('//*[local-name()="messageID"]/text()',   gc_claim_registration_response_xml))[1]::text AS reg_id,
+       (xpath('//*[local-name()="messageType"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_type,
+       (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_msg
+FROM claimgcintegrationdtls
+WHERE cgid_id = 116031;
