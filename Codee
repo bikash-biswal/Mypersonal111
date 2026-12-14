@@ -1,7 +1,14 @@
-SELECT cgid_id, visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp,
-       (xpath('//*[local-name()="messageID"]/text()',   gc_claim_registration_response_xml))[1]::text AS reg_id,
-       (xpath('//*[local-name()="messageType"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_type,
-       (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()', gc_claim_registration_response_xml))[1]::text AS reg_msg
-FROM claimgcintegrationdtls
-WHERE ins_policy_no = '201120050126870133200000'
-ORDER BY last_updated_timestamp DESC;
+SELECT f.file_name, f.content
+FROM claimgcintegrationdtls g,
+LATERAL (VALUES
+  ('1_OEM_Request.json',             g.claim_input_request::text),
+  ('2_OEM_Response.json',            g.claim_intimation_response::text),
+  ('3_GC_Validation_Request.xml',    g.gc_claim_validation_request_xml::text),
+  ('4_GC_Validation_Response.xml',   g.gc_claim_validation_response_xml::text),
+  ('5_GC_Intimation_Request.xml',    g.gc_claim_intimation_request_xml::text),
+  ('6_GC_Intimation_Response.xml',   g.gc_claim_intimation_response_xml::text),
+  ('7_GC_Registration_Request.xml',  g.gc_claim_registration_request_xml::text),
+  ('8_GC_Registration_Response.xml', g.gc_claim_registration_response_xml::text)
+) AS f(file_name, content)
+WHERE g.cgid_id = 116031
+  AND f.content IS NOT NULL;
