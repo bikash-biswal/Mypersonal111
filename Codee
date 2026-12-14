@@ -38,6 +38,10 @@ WHERE oem_name ILIKE '%MIBL%' OR oem_name ILIKE '%MAHINDRA%'
 GROUP BY oem_name, claim_status
 ORDER BY oem_name, claims DESC;
 
+==================
+
+Hi Aadesh, nonoemintimationdtls mein 11 claims ka oem_name "MIBL" hai (nmi_id 311160–311170). Saare CLAIM_REGISTERED pe atke hain, jabki baaki Mahindra naam wale claims aage badh rahe hain. Kya reverse sync "MIBL" naam pick nahi karta? Inko kaise theek karna hai?
+
 
 
 
