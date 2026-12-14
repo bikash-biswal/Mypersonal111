@@ -45,7 +45,16 @@ Hi Aadesh, nonoemintimationdtls mein 11 claims ka oem_name "MIBL" hai (nmi_id 31
 ===============
 Saurav, paid/closed stuck cases ke tickets aaj close karne hain. Zyada claims mein ADG se status/data nahi aa raha. Kya yeh GC side ka known issue hai? Ticket mein yahi RCA likh ke close kar du?
 
-
+======================
+SELECT COALESCE(r.claim_status, 'NOT IN REVERSE SYNC TABLE') AS status,
+       COUNT(*) AS claims,
+       COUNT(*) FILTER (WHERE r.settlement_request IS NOT NULL) AS settlement_sent
+FROM unnest(ARRAY[
+<<YAHAN PASTE>>
+]) AS x(claim_no)
+LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = x.claim_no
+GROUP BY 1
+ORDER BY 2 DESC;
 
 
 
