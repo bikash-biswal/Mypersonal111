@@ -29,3 +29,26 @@ WHERE n.ins_claim_no IN (
 <<YAHAN PASTE>>
 )
 ORDER BY n.claim_status;
+
+=============================
+
+SELECT oem_name, claim_status, COUNT(*) AS claims, MIN(nmi_id), MAX(nmi_id)
+FROM nonoemintimationdtls
+WHERE oem_name ILIKE '%MIBL%' OR oem_name ILIKE '%MAHINDRA%'
+GROUP BY oem_name, claim_status
+ORDER BY oem_name, claims DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
