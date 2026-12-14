@@ -1,14 +1,10 @@
-SELECT f.file_name, f.content
-FROM claimgcintegrationdtls g,
-LATERAL (VALUES
-  ('1_OEM_Request.json',             g.claim_input_request::text),
-  ('2_OEM_Response.json',            g.claim_intimation_response::text),
-  ('3_GC_Validation_Request.xml',    g.gc_claim_validation_request_xml::text),
-  ('4_GC_Validation_Response.xml',   g.gc_claim_validation_response_xml::text),
-  ('5_GC_Intimation_Request.xml',    g.gc_claim_intimation_request_xml::text),
-  ('6_GC_Intimation_Response.xml',   g.gc_claim_intimation_response_xml::text),
-  ('7_GC_Registration_Request.xml',  g.gc_claim_registration_request_xml::text),
-  ('8_GC_Registration_Response.xml', g.gc_claim_registration_response_xml::text)
-) AS f(file_name, content)
-WHERE g.cgid_id = 116031
-  AND f.content IS NOT NULL;
+Hi Saurav, Akash,
+
+Please find attached the registration request and response XMLs for policy 201120050126870133200000 (VISoF: ES01795373).
+
+GC registration is failing with ERROR 10021: "ORA-06508: PL/SQL: could not find program unit being called", so the master claim number is not generated. The latest retry today (11:33 AM) failed with the same error.
+
+Akash, please check from the GC side.
+
+Regards,
+Rakesh
