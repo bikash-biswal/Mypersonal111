@@ -42,6 +42,8 @@ ORDER BY oem_name, claims DESC;
 
 Hi Aadesh, nonoemintimationdtls mein 11 claims ka oem_name "MIBL" hai (nmi_id 311160–311170). Saare CLAIM_REGISTERED pe atke hain, jabki baaki Mahindra naam wale claims aage badh rahe hain. Kya reverse sync "MIBL" naam pick nahi karta? Inko kaise theek karna hai?
 
+===============
+Saurav, paid/closed stuck cases ke tickets aaj close karne hain. Zyada claims mein ADG se status/data nahi aa raha. Kya yeh GC side ka known issue hai? Ticket mein yahi RCA likh ke close kar du?
 
 
 
