@@ -30,7 +30,11 @@ FROM claimgcintegrationdtls,
 WHERE cgid_id = 119425
   AND k ~* '(dealer|workshop|garage|repair)';
 ================
-SELECT position('garageCode' in gc_claim_registration_request_xml::text) > 0 AS reg_has_garagecode,
-       position('garageCode' in gc_claim_intimation_request_xml::text)  > 0 AS int_has_garagecode
+SELECT cgid_id, visof_claim_no,
+       claim_input_request->>'DealerCode' AS oem_dealer_code,
+       position('garageCode' in gc_claim_registration_request_xml::text) > 0 AS has_garagecode,
+       last_updated_timestamp
 FROM claimgcintegrationdtls
-WHERE cgid_id = 119425;
+WHERE visof_claim_no LIKE 'LGICSK%'
+ORDER BY cgid_id DESC
+LIMIT 30;
