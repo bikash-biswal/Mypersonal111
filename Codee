@@ -20,3 +20,22 @@ FROM unnest(ARRAY[
 '200102201125110277801','200401201126110217601','500302201126110040801','400502202526110009901',
 '301402201326110000301','200303201126110041201','200705201126110117001','400501201126110079501'
 ]) AS x(claim_no);
+
+==============================================================
+SELECT ins_claim_no, claim_status, last_updated_timestamp,
+       settlement_request::text  AS settlement_req,
+       settlement_response::text AS settlement_resp,
+       final_assessment_request::text  AS fa_req,
+       final_assessment_response::text AS fa_resp
+FROM claimreversesyncdtls
+WHERE ins_claim_no IN (
+'200102201125110277801','200401201126110217601','500302201126110040801','400502202526110009901',
+'301402201326110000301','200303201126110041201','200705201126110117001','400501201126110079501');
+===============
+SELECT nmi_id, oem_name, ins_claim_no, claim_status,
+       non_mi_intimation_request::text      AS nmi_req,
+       non_oem_intimation_response_xml::text AS nmi_resp
+FROM nonoemintimationdtls
+WHERE ins_claim_no IN (
+'200102201125110277801','200401201126110217601','500302201126110040801','400502202526110009901',
+'301402201326110000301','200303201126110041201','200705201126110117001','400501201126110079501');
