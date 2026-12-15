@@ -1,40 +1,13 @@
-SELECT c.visof_claim_no, c.ins_policy_no, c.ins_claim_no, c.claim_status, c.last_updated_timestamp,
-       g.claim_intimation_response->'statusDetails'->>'statusDescription' AS oem_status,
-       (xpath('//*[local-name()="messageType"]/text()', g.gc_claim_registration_response_xml))[1]::text AS reg_type,
-       (xpath('//*[local-name()="message"]/*[local-name()="message"]/text()', g.gc_claim_registration_response_xml))[1]::text AS gc_reg_msg
-FROM claimintimationdtls c
-LEFT JOIN claimgcintegrationdtls g ON g.visof_claim_no = c.visof_claim_no
-WHERE c.visof_claim_no IN ('ES01834864', 'ES01836005');
-===================================================================================================
-==============================================================================================================
-Duplicate claim found in GC: 200501201126110190401
-================================
-SELECT ins_policy_no, visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp
-FROM claimintimationdtls
-WHERE ins_policy_no IN ('201120040126870406100000', '201120050125870292900000')
-ORDER BY ins_policy_no, last_updated_timestamp;
-====================================
-Hi Saurav,
-
-Please find the attached sheet with the Claim No column updated:
-
-ES01834864: Claim registered. Claim No: 200401201126110499201
-ES01836005: Duplicate of ES01804219, which is already registered on the same policy (Claim No: 200501201126110190401, intimated on 09-Dec). Hence GC validation rejected ES01836005 as a duplicate claim.
-
-Regards,
-Rakesh
-============================
-SELECT k AS field, claim_input_request->>k AS value
-FROM claimgcintegrationdtls,
-     jsonb_object_keys(claim_input_request) AS k
-WHERE cgid_id = 119425
-  AND k ~* '(dealer|workshop|garage|repair)';
-================
-SELECT cgid_id, visof_claim_no,
-       claim_input_request->>'DealerCode' AS oem_dealer_code,
-       position('garageCode' in gc_claim_registration_request_xml::text) > 0 AS has_garagecode,
-       last_updated_timestamp
+SELECT k AS field,
+       a.claim_input_request->>k AS ok_001643,
+       b.claim_input_request->>k AS fail_001647
+FROM claimgcintegrationdtls a
+JOIN claimgcintegrationdtls b ON b.cgid_id = 119425
+CROSS JOIN LATERAL jsonb_object_keys(a.claim_input_request) AS k
+WHERE a.cgid_id = 115234
+  AND (a.claim_input_request->>k) IS DISTINCT FROM (b.claim_input_request->>k);
+====================
+SELECT (regexp_matches(gc_claim_registration_request_xml::text,
+        '<garageCode>([^<]*)<'))[1] AS garage_code
 FROM claimgcintegrationdtls
-WHERE visof_claim_no LIKE 'LGICSK%'
-ORDER BY cgid_id DESC
-LIMIT 30;
+WHERE cgid_id = 115234;
