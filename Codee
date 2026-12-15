@@ -11,3 +11,12 @@ SELECT (regexp_matches(gc_claim_registration_request_xml::text,
         '<garageCode>([^<]*)<'))[1] AS garage_code
 FROM claimgcintegrationdtls
 WHERE cgid_id = 115234;
+======================
+SELECT x.claim_no,
+       EXISTS (SELECT 1 FROM claimreversesyncdtls r   WHERE r.ins_claim_no = x.claim_no) AS in_reverse_sync,
+       EXISTS (SELECT 1 FROM nonoemintimationdtls n   WHERE n.ins_claim_no = x.claim_no) AS in_nonoem,
+       EXISTS (SELECT 1 FROM claimgcintegrationdtls g WHERE g.ins_claim_no = x.claim_no) AS in_gc_integration
+FROM unnest(ARRAY[
+'200102201125110277801','200401201126110217601','500302201126110040801','400502202526110009901',
+'301402201326110000301','200303201126110041201','200705201126110117001','400501201126110079501'
+]) AS x(claim_no);
