@@ -21,3 +21,5 @@ public class TempPolicyController {
         return "Done - check Excel in Downloads";
     }
 }
+======================
+clean install -DskipTests
