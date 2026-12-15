@@ -13,3 +13,13 @@ SELECT ins_policy_no, visof_claim_no, ins_claim_no, claim_status, last_updated_t
 FROM claimintimationdtls
 WHERE ins_policy_no IN ('201120040126870406100000', '201120050125870292900000')
 ORDER BY ins_policy_no, last_updated_timestamp;
+====================================
+Hi Saurav,
+
+Please find the attached sheet with the Claim No column updated:
+
+ES01834864: Claim registered. Claim No: 200401201126110499201
+ES01836005: Duplicate of ES01804219, which is already registered on the same policy (Claim No: 200501201126110190401, intimated on 09-Dec). Hence GC validation rejected ES01836005 as a duplicate claim.
+
+Regards,
+Rakesh
