@@ -84,3 +84,5 @@ Raj, Skoda claim LGICSK001647 mein Repairer Details blank ka reason: hamara code
 Haan, intimation flow. GC intimation automailer mein Repairer Details blank aa rahe hain. GC ki intimation aur registration, dono requests mein garageCode nahi gaya. Skoda ne DealerCode 20330 bheja tha. Code mein garageCode sirf loss location null hone pe "G001" set hota hai (PopulateClaimDataObject.java). GC (Akash) bol raha hai garageCode missing hai. Kya hamein dealer code garageCode mein bhejna chahiye?
 ===============
 Yeh fix sirf PopulateClaimDataObject (Skoda/generic) mein karu, ya Hyundai/MG/MIBL/Tata ki Populate files mein bhi? Aur dealer code null ho toh G001 hi bhejna hai na?
+==
+Samjha. GC request mein dealer code abhi kisi tag mein nahi ja raha. Toh main garageCode mein dealer code set kar du? Yeh fix sirf Skoda (PopulateClaimDataObject) mein karu ya baaki OEM files mein bhi?
