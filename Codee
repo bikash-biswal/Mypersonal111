@@ -8,3 +8,8 @@ WHERE c.visof_claim_no IN ('ES01834864', 'ES01836005');
 ===================================================================================================
 ==============================================================================================================
 Duplicate claim found in GC: 200501201126110190401
+================================
+SELECT ins_policy_no, visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_policy_no IN ('201120040126870406100000', '201120050125870292900000')
+ORDER BY ins_policy_no, last_updated_timestamp;
