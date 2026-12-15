@@ -5,3 +5,6 @@ SELECT c.visof_claim_no, c.ins_policy_no, c.ins_claim_no, c.claim_status, c.last
 FROM claimintimationdtls c
 LEFT JOIN claimgcintegrationdtls g ON g.visof_claim_no = c.visof_claim_no
 WHERE c.visof_claim_no IN ('ES01834864', 'ES01836005');
+===================================================================================================
+==============================================================================================================
+Duplicate claim found in GC: 200501201126110190401
