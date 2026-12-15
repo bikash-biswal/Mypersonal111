@@ -23,3 +23,11 @@ public class TempPolicyController {
 }
 ======================
 clean install -DskipTests
+===================
+Hi Saurav,
+The requested claim rehit cases have been checked and the sheet has been shared over mail with the Claim No column updated.
+ES01834864 – Claim registered (Claim No: 200401201126110499201).
+ES01836005 – Duplicate of ES01804219, already registered on the same policy (Claim No: 200501201126110190401).
+Hence resolving this ticket. Please reopen if any further help is needed.
+Regards,
+Rakesh
