@@ -39,3 +39,20 @@ FROM nonoemintimationdtls
 WHERE ins_claim_no IN (
 '200102201125110277801','200401201126110217601','500302201126110040801','400502202526110009901',
 '301402201326110000301','200303201126110041201','200705201126110117001','400501201126110079501');
+
+
+===========================
+======================
+=============
+SELECT 'OK_001643' AS claim, m[1] AS tag, m[2] AS value
+FROM claimgcintegrationdtls,
+     regexp_matches(gc_claim_registration_request_xml::text,
+                    '<(\w*(?:[Gg]arage|[Ww]orkshop|[Dd]ealer|[Rr]epair)\w*)>([^<]*)<', 'g') AS m
+WHERE cgid_id = 115234
+UNION ALL
+SELECT 'FAIL_001647', m[1], m[2]
+FROM claimgcintegrationdtls,
+     regexp_matches(gc_claim_registration_request_xml::text,
+                    '<(\w*(?:[Gg]arage|[Ww]orkshop|[Dd]ealer|[Rr]epair)\w*)>([^<]*)<', 'g') AS m
+WHERE cgid_id = 119425
+ORDER BY 2, 1;
