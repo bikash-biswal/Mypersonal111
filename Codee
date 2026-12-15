@@ -80,3 +80,5 @@ Thanks Brijesh. Which method should I use, and do I run it locally or via an API
 
 ======================
 Raj, Skoda claim LGICSK001647 mein Repairer Details blank ka reason: hamara code GC ko garageCode mein workshop code bhejta hi nahi. Sirf loss location null hone pe dummy "G001" jaata hai (PopulateClaimDataObject.java, line 409–434). Skoda ne dealer code 20330 bheja tha, GC workshop code 70010745 hai. Kaunsa code bhejna chahiye? Bata do, main fix kar deta hoon.
+===========
+Haan, intimation flow. GC intimation automailer mein Repairer Details blank aa rahe hain. GC ki intimation aur registration, dono requests mein garageCode nahi gaya. Skoda ne DealerCode 20330 bheja tha. Code mein garageCode sirf loss location null hone pe "G001" set hota hai (PopulateClaimDataObject.java). GC (Akash) bol raha hai garageCode missing hai. Kya hamein dealer code garageCode mein bhejna chahiye?
