@@ -69,3 +69,6 @@ FROM claimgcintegrationdtls,
                     '<(\w*(?:[Ll]ossLocation|[Ll]ocationLandmark)\w*)>([^<]*)<', 'g') AS m
 WHERE cgid_id = 119425
 ORDER BY 2, 1;
+=====================
+
+Hi Shruti, Smriti asked me to connect with you about the SPP issue. Can we have a quick call when you're free?
