@@ -56,3 +56,16 @@ FROM claimgcintegrationdtls,
                     '<(\w*(?:[Gg]arage|[Ww]orkshop|[Dd]ealer|[Rr]epair)\w*)>([^<]*)<', 'g') AS m
 WHERE cgid_id = 119425
 ORDER BY 2, 1;
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+SELECT 'OK_001643' AS claim, m[1] AS tag, m[2] AS value
+FROM claimgcintegrationdtls,
+     regexp_matches(gc_claim_registration_request_xml::text,
+                    '<(\w*(?:[Ll]ossLocation|[Ll]ocationLandmark)\w*)>([^<]*)<', 'g') AS m
+WHERE cgid_id = 115234
+UNION ALL
+SELECT 'FAIL_001647', m[1], m[2]
+FROM claimgcintegrationdtls,
+     regexp_matches(gc_claim_registration_request_xml::text,
+                    '<(\w*(?:[Ll]ossLocation|[Ll]ocationLandmark)\w*)>([^<]*)<', 'g') AS m
+WHERE cgid_id = 119425
+ORDER BY 2, 1;
