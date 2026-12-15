@@ -23,3 +23,9 @@ ES01836005: Duplicate of ES01804219, which is already registered on the same pol
 
 Regards,
 Rakesh
+============================
+SELECT k AS field, claim_input_request->>k AS value
+FROM claimgcintegrationdtls,
+     jsonb_object_keys(claim_input_request) AS k
+WHERE cgid_id = 119425
+  AND k ~* '(dealer|workshop|garage|repair)';
