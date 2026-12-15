@@ -86,3 +86,6 @@ Haan, intimation flow. GC intimation automailer mein Repairer Details blank aa r
 Yeh fix sirf PopulateClaimDataObject (Skoda/generic) mein karu, ya Hyundai/MG/MIBL/Tata ki Populate files mein bhi? Aur dealer code null ho toh G001 hi bhejna hai na?
 ==
 Samjha. GC request mein dealer code abhi kisi tag mein nahi ja raha. Toh main garageCode mein dealer code set kar du? Yeh fix sirf Skoda (PopulateClaimDataObject) mein karu ya baaki OEM files mein bhi?
+
+==================
+Ambika, Skoda case ka update: code mein dealer code ko garageCode mein bhejne ka logic hai, par sirf tab jab OEM list mein ho ya workshop info mile. Is claim mein dono condition false lag rahi hain, isliye garageCode nahi gaya. Abhi debug karke confirm kar raha hoon, kal tak exact reason aur fix bata dunga.
