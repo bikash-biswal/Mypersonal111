@@ -31,3 +31,11 @@ ES01836005 – Duplicate of ES01804219, already registered on the same policy (C
 Hence resolving this ticket. Please reopen if any further help is needed.
 Regards,
 Rakesh
+=======================
+Hi Saurav,
+We have analysed this case. The dealer/garage code was not passed to GC in the claim registration request from our end, due to which Repairer Details are blank in GC. We are checking this further with the team.
+Regards,
+Rakesh
+
+
+
