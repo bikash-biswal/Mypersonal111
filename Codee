@@ -39,3 +39,15 @@ WHERE cgid_id = 119425;
 ================
 
 fetchadgdata check kiya: TATA + 20330 pe workshop mil raha hai (BRITE AUTOWHEELS, 70010745), lekin SKODA + 20330 pe "Data not exist" aata hai. Lagta hai ADG mein SKODA ka config nahi hai. Kya yeh GC/ADG side add karwana hai?
+============================================
+Hi Saurav,
+
+We have analysed this case further.
+The OEM request for this claim contains the dealer details (DealerCode: 20330, Noida). However, the dealer workshop mapping for SKODA is not available in ADG (REG-WORKSHOP-INFO lookup returns "Data not exist" for SKODA dealer codes). Due to this, the garage code is not populated in the GC claim registration request, and Repairer Details appear blank in GC.
+
+The same dealer code returns workshop data when looked up under TATA, so the workshop exists in ADG, but the SKODA mapping/configuration is missing.
+
+@Akash, could you please check whether the REG-WORKSHOP-INFO mapping can be configured for SKODA on the GC/ADG side?
+
+Regards,
+Rakesh Sahu
