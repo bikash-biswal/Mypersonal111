@@ -51,3 +51,7 @@ The same dealer code returns workshop data when looked up under TATA, so the wor
 
 Regards,
 Rakesh Sahu
+===============Hi Saurav,
+Analysis completed. For Skoda claims, the dealer workshop mapping is not available in ADG (REG-WORKSHOP-INFO) for SKODA, due to which the garage code is not populated in the GC registration request and Repairer Details appear blank in GC. This mapping needs to be configured on the GC/ADG side. Hence resolving this ticket from our end.
+Regards,
+Rakesh
