@@ -14,3 +14,6 @@ WHERE ci.oem_name IN ('SKODA', 'TATA')
   AND gi.gc_claim_registration_request_xml IS NOT NULL
 ORDER BY gi.last_updated_timestamp DESC
 LIMIT 40;
+==============
+
+Hi Raj, Skoda claims mein garageCode GC ko nahi ja raha. Kya dealerCode (20330) se ADG REG-WORKSHOP-INFO call karke GC workshop code bhejna hai? Guide kar do please.
