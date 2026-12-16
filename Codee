@@ -1,1 +1,3 @@
-Hi Brijesh, mis-scheduler is not building locally because Maven can't download the internal com.lmig jars. Can you share your settings.xml or help on a quick call? Code changes for 3+3 without addon are done and the controller is also created.
+SELECT DISTINCT oem_name
+FROM claimintimationdtls
+WHERE visof_claim_no LIKE 'LGICSK%';
