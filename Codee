@@ -27,3 +27,7 @@ Hi Raj, Skoda claims mein garageCode GC ko nahi ja raha. Kya dealerCode (20330) 
 }
 ===========
 https://intl-in-motorcoreapi-nlb.aws.lmig.com:3022/api/lgi/motor/claims/fetchadgdata
+===================
+SELECT cgid_id, visof_claim_no, ins_claim_no
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
