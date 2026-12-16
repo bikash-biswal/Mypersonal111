@@ -17,3 +17,11 @@ LIMIT 40;
 ==============
 
 Hi Raj, Skoda claims mein garageCode GC ko nahi ja raha. Kya dealerCode (20330) se ADG REG-WORKSHOP-INFO call karke GC workshop code bhejna hai? Guide kar do please.
+
+==================
+{
+  "oemName": "SKODA",
+  "sourceType": "OEM",
+  "configCode": "REG-WORKSHOP-INFO",
+  "searchValue": "20330"
+}
