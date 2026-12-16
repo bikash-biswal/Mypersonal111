@@ -31,3 +31,8 @@ https://intl-in-motorcoreapi-nlb.aws.lmig.com:3022/api/lgi/motor/claims/fetchadg
 SELECT cgid_id, visof_claim_no, ins_claim_no
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
+====================
+
+SELECT claim_input_request
+FROM claimgcintegrationdtls
+WHERE cgid_id = 119425;
