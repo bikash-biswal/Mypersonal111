@@ -151,7 +151,8 @@ SELECT MIN(gi.last_updated_timestamp) AS first_claim,
 FROM claimgcintegrationdtls gi
 JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
 WHERE ci.oem_name = 'SKODA';
-
+======================
+Hi Suraj, I am checking this with my team (Aadesh and Raj). I will connect with you once I have the details.
 
 
 
