@@ -234,6 +234,12 @@ SELECT visof_claim_no, ins_claim_no,
 FROM claimgcintegrationdtls
 WHERE ins_claim_no IN ('200104201126110275301',   -- Skoda (issue wala)
                        '400201201126110478801');  -- Hyundai (success)
+=============================
+SELECT visof_claim_no, ins_claim_no,
+       claim_input_request ->> 'DealerCode' AS oem_dealer_code,
+       claim_input_request ->> 'DealerCity' AS dealer_city
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
 
 
