@@ -154,7 +154,14 @@ WHERE ci.oem_name = 'SKODA';
 ======================
 Hi Suraj, I am checking this with my team (Aadesh and Raj). I will connect with you once I have the details.
 
-
+================
+private void setDefaultGarageCodeIfEmpty(NHTClaimUserData userData) {
+    if (userData.getGarageCode() == null || userData.getGarageCode().trim().isEmpty()) {
+        userData.setGarageCode("G001");
+    }
+}
+======================================================
+setDefaultGarageCodeIfEmpty(userData);
 
 
 
