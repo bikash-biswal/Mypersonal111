@@ -70,7 +70,20 @@ WHERE ci.oem_name IN ('SKODA', 'TATA')
   AND gi.gc_claim_registration_request_xml IS NOT NULL
 ORDER BY gi.last_updated_timestamp DESC
 LIMIT 40;
+========================================
+SELECT cgid_id, visof_claim_no, ins_policy_no, ins_claim_no, claim_status, last_updated_timestamp
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
+===========================================================
+SELECT cgid_id, visof_claim_no, ins_policy_no, ins_claim_no, claim_status, last_updated_timestamp
+FROM claimgcintegrationdtls
+WHERE ins_policy_no = '201120010425870603300000';
 
+===============SELECT visof_claim_no,
+       substring(gc_claim_registration_request_xml::text
+                 from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
 
 
