@@ -116,6 +116,54 @@ SELECT visof_claim_no,
                  from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
+============================
+new
+================
+SELECT CASE
+         WHEN t.garage_code IS NULL  THEN 'NULL'
+         WHEN t.garage_code = 'G001' THEN 'G001 (dummy)'
+         ELSE 'Actual code'
+       END AS garage_code_type,
+       COUNT(*) AS claim_count
+FROM (
+  SELECT substring(gi.gc_claim_registration_request_xml::text
+                   from '<garageCode>([^<]*)</garageCode>') AS garage_code
+  FROM claimgcintegrationdtls gi
+  JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+  WHERE ci.oem_name = 'SKODA'
+    AND gi.gc_claim_registration_request_xml IS NOT NULL
+) t
+GROUP BY 1;
+========================================================
+SELECT gi.claim_input_request ->> 'DealerCode'  AS dealer_code,
+       gi.claim_input_request ->> 'DealerCity'  AS dealer_city,
+       gi.claim_input_request ->> 'DealerState' AS dealer_state,
+       COUNT(*) AS claim_count
+FROM claimgcintegrationdtls gi
+JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+WHERE ci.oem_name = 'SKODA'
+GROUP BY 1, 2, 3
+ORDER BY claim_count DESC;
+==================================
+SELECT MIN(gi.last_updated_timestamp) AS first_claim,
+       MAX(gi.last_updated_timestamp) AS last_claim,
+       COUNT(*) AS total_skoda_claims
+FROM claimgcintegrationdtls gi
+JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+WHERE ci.oem_name = 'SKODA';
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
