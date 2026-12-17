@@ -84,7 +84,13 @@ WHERE ins_policy_no = '201120010425870603300000';
                  from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
-
+======================
+SELECT visof_claim_no,
+       claim_input_request ->> 'DealerCode' AS dealer_code,
+       claim_input_request ->> 'workshopId' AS workshop_id,
+       claim_input_request ->> 'DealerCity' AS dealer_city
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'LGICSK001647';
 
 
 
