@@ -225,6 +225,15 @@ FROM (
 ) t
 WHERE rn <= 10
 ORDER BY oem_name, last_updated_timestamp DESC;
+=================================
+SELECT visof_claim_no, ins_claim_no,
+       CASE WHEN gc_claim_registration_request_xml::text LIKE '%<garageCode>%'
+            THEN 'PRESENT' ELSE 'NOT PRESENT' END AS garage_tag,
+       substring(gc_claim_registration_request_xml::text
+                 from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
+FROM claimgcintegrationdtls
+WHERE ins_claim_no IN ('200104201126110275301',   -- Skoda (issue wala)
+                       '400201201126110478801');  -- Hyundai (success)
 
 
 
