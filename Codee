@@ -91,6 +91,8 @@ SELECT visof_claim_no,
        claim_input_request ->> 'DealerCity' AS dealer_city
 FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'LGICSK001647';
+==========================
+Skoda claims – garage code not sent to GC during claim registration
 
 
 
