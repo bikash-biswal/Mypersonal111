@@ -96,6 +96,26 @@ Skoda claims – garage code not sent to GC during claim registration
 
 ===============
 RCA done. SKODA mapping missing in ADG, pending with GC team.
+=================================================================
+
+-- STEP 1: Claim (SKODA)
+SELECT visof_claim_no, ins_claim_no, oem_name, claim_status
+FROM claimintimationdtls
+WHERE ins_claim_no = '200104201126110275301';
+
+-- STEP 2: OEM ne dealer code bheja
+SELECT visof_claim_no,
+       claim_input_request ->> 'DealerCode' AS dealer_code,
+       claim_input_request ->> 'DealerCity' AS dealer_city
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
+
+-- STEP 3: GC ko garage code kya gaya
+SELECT visof_claim_no,
+       substring(gc_claim_registration_request_xml::text
+                 from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
 
 
