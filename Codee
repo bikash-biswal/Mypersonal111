@@ -240,6 +240,10 @@ SELECT visof_claim_no, ins_claim_no,
        claim_input_request ->> 'DealerCity' AS dealer_city
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
+==========================================
+SELECT gc_claim_registration_request_xml
+FROM claimgcintegrationdtls
+WHERE ins_claim_no = '200104201126110275301';
 
 
 
