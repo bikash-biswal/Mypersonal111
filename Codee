@@ -245,6 +245,21 @@ SELECT gc_claim_registration_request_xml
 FROM claimgcintegrationdtls
 WHERE ins_claim_no = '200104201126110275301';
 
+===========================================
+Hi Suraj, Saurav,
+
+Thanks Suraj for confirming.
+
+@Saurav, please find the update below:
+
+Root cause: The OEM sends the dealer code in the claim request (e.g. 20330 for this claim), but for SKODA claims SOEM is not passing it as garageCode in the GC registration request. Due to this, Repairer Details are blank in GC. The issue is on the SOEM side.
+Resolution: A code fix has been identified to send the dealer code as garageCode for SKODA claims. It will go through code review and UAT testing before the Prod deployment.
+
+We will update you once the fix is deployed. In case any GC-side mapping is needed during UAT, we will reach out to the GC team.
+
+Regards,
+Rakesh Sahu
+
 
 
 
