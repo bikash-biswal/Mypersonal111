@@ -204,6 +204,28 @@ FROM (
 GROUP BY t.oem_name
 ORDER BY total_claims DESC;
 
+==================
+SELECT oem_name, visof_claim_no, ins_claim_no, garage_code_sent, last_updated_timestamp
+FROM (
+  SELECT ci.oem_name,
+         gi.visof_claim_no,
+         gi.ins_claim_no,
+         gi.last_updated_timestamp,
+         substring(gi.gc_claim_registration_request_xml::text
+                   from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent,
+         ROW_NUMBER() OVER (PARTITION BY ci.oem_name
+                            ORDER BY gi.last_updated_timestamp DESC) AS rn
+  FROM claimgcintegrationdtls gi
+  JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+  WHERE ci.oem_name IN ('MARUTI', 'HYUNDAI', 'TATA', 'MIBL')
+    AND gi.gc_claim_registration_request_xml IS NOT NULL
+    AND gi.last_updated_timestamp >= now() - interval '7 days'
+    AND substring(gi.gc_claim_registration_request_xml::text
+                  from '<garageCode>([^<]*)</garageCode>') <> 'G001'
+) t
+WHERE rn <= 10
+ORDER BY oem_name, last_updated_timestamp DESC;
+
 
 
 
