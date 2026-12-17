@@ -59,4 +59,36 @@ Rakesh
 ====================
 
 http://localhost:XXXX/api/reports/partnerportal/reports/v1/tds/request
+===================
+SELECT ci.oem_name,
+       gi.visof_claim_no,
+       substring(gi.gc_claim_registration_request_xml::text
+                 from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
+FROM claimgcintegrationdtls gi
+JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+WHERE ci.oem_name IN ('SKODA', 'TATA')
+  AND gi.gc_claim_registration_request_xml IS NOT NULL
+ORDER BY gi.last_updated_timestamp DESC
+LIMIT 40;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
