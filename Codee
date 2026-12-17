@@ -162,6 +162,24 @@ private void setDefaultGarageCodeIfEmpty(NHTClaimUserData userData) {
 }
 ======================================================
 setDefaultGarageCodeIfEmpty(userData);
+===================
+SELECT t.oem_name,
+       COUNT(*) AS total_claims,
+       COUNT(*) FILTER (WHERE t.garage_code IS NULL)  AS null_count,
+       COUNT(*) FILTER (WHERE t.garage_code = 'G001') AS g001_count,
+       COUNT(*) FILTER (WHERE t.garage_code IS NOT NULL
+                          AND t.garage_code <> 'G001') AS actual_code_count
+FROM (
+  SELECT ci.oem_name,
+         substring(gi.gc_claim_registration_request_xml::text
+                   from '<garageCode>([^<]*)</garageCode>') AS garage_code
+  FROM claimgcintegrationdtls gi
+  JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+  WHERE gi.gc_claim_registration_request_xml IS NOT NULL
+    AND gi.last_updated_timestamp >= now() - interval '3 months'
+) t
+GROUP BY t.oem_name
+ORDER BY total_claims DESC;
 
 
 
