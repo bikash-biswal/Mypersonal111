@@ -181,6 +181,29 @@ FROM (
 GROUP BY t.oem_name
 ORDER BY total_claims DESC;
 
+============================
+SELECT t.oem_name,
+       COUNT(*) AS total_claims,
+       COUNT(*) FILTER (WHERE t.garage_code IS NULL)  AS null_count,
+       COUNT(*) FILTER (WHERE t.garage_code = 'G001') AS g001_count,
+       COUNT(*) FILTER (WHERE t.garage_code IS NOT NULL
+                          AND t.garage_code <> 'G001') AS actual_code_count,
+       MIN(t.ts) FILTER (WHERE t.garage_code IS NOT NULL
+                           AND t.garage_code <> 'G001') AS first_actual_code,
+       MAX(t.ts) FILTER (WHERE t.garage_code IS NOT NULL
+                           AND t.garage_code <> 'G001') AS last_actual_code
+FROM (
+  SELECT ci.oem_name,
+         gi.last_updated_timestamp AS ts,
+         substring(gi.gc_claim_registration_request_xml::text
+                   from '<garageCode>([^<]*)</garageCode>') AS garage_code
+  FROM claimgcintegrationdtls gi
+  JOIN claimintimationdtls ci ON ci.visof_claim_no = gi.visof_claim_no
+  WHERE gi.gc_claim_registration_request_xml IS NOT NULL
+) t
+GROUP BY t.oem_name
+ORDER BY total_claims DESC;
+
 
 
 
