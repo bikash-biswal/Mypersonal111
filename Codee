@@ -1,1 +1,1 @@
-git checkout -b Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
+	private static final String[] oemList = {"TATA", "MARUTI", "Maruti", "TATA_2.0", "TATACV", "HYUNDAI", "HYUNDAI_HYB", "Hyundai", "MIBL", "SKODA", "VOLKSWAGEN"};
