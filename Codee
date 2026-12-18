@@ -21,3 +21,7 @@ SELECT visof_claim_no, claim_input_request ->> 'DealerCode' AS dealer_code,
        substring(gc_claim_registration_request_xml::text from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
 FROM claimgcintegrationdtls
 WHERE visof_claim_no IN ('LGICSK110988', 'LGICSK101059', 'LGICSK000089');
+================
+SELECT claim_input_request_string
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'LGICSK110988';
