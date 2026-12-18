@@ -34,3 +34,5 @@ WHERE visof_claim_no = 'LGICSK110988';
 "VISOFClaimNo": "LGICSKTEST1812"
 ========================
 http://localhost:8083/api/lgi/motor/claims/claimIntimation
+==============="IntimationTime": "12:07:00",
+"AccidentTime": "16:05:00",
