@@ -1,1 +1,1 @@
-git checkout Release/Release-1.0.1-04122026-Maruti_Changes
+git checkout -b Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
