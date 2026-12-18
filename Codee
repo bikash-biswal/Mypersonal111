@@ -30,3 +30,5 @@ WHERE visof_claim_no = 'LGICSK110988';
 SELECT claim_input_request::text
 FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'LGICSK110988';
+================
+"VISOFClaimNo": "LGICSKTEST1812"
