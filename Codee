@@ -23,3 +23,7 @@ http://localhost:8083/api/lgi/motor/claims/claim/intimation
 intimationObjServiceResult.getClaimData().getGarageCode()
 
 objectToXml(intimationObjServiceResult)
+==================
+SELECT visof_claim_no, oem_name, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE visof_claim_no IN ('LGICSKTEST1812','LGICSKTEST1813','ESTTEST1812');
