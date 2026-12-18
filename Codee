@@ -108,3 +108,7 @@ WHERE visof_claim_no LIKE 'LGICSKTEST%';
 git add src/main/java/com/lgi/motor/claim/utility/ClaimConstants.java
 git add src/main/java/com/lgi/motor/claim/helper/PopulateClaimDataObject.java
 git status
+========================================================
+git commit -m "SOEM: Send dealer code as garageCode to GC for SKODA/VW and avoid G001 overwrite"
+===============================================
+git push origin Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
