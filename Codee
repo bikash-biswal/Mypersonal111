@@ -78,3 +78,5 @@ http://localhost:8083/api/lgi/motor/claims/claimIntimation
   "DriverLicenseNumber": "UP1620260004369",
   "DriverLicenseExpiryDate": "03/11/2036"
 }
+======================
+claimRegistVisofInputObj.getDealerCode()
