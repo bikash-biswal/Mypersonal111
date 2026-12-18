@@ -84,3 +84,7 @@ claimRegistVisofInputObj.getDealerCode()
 userData.getGarageCode()
 =====================================
 objectToXml(intimationObjServiceResult)
+==================
+            if (userData.getGarageCode() == null || userData.getGarageCode().trim().isEmpty()) {
+                userData.setGarageCode("G001");
+            }
