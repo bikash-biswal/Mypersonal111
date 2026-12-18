@@ -1,1 +1,1 @@
-http://localhost:8083/api/lgi/motor/claims/fetchadgdata
+java.util.Arrays.toString(com.lgi.motor.claim.utility.ClaimConstants.getOemList())
