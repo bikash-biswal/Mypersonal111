@@ -104,3 +104,7 @@ SELECT visof_claim_no, claim_status,
        gc_claim_registration_request_xml IS NOT NULL AS gc_reg_saved
 FROM claimgcintegrationdtls
 WHERE visof_claim_no LIKE 'LGICSKTEST%';
+============================================
+git add src/main/java/com/lgi/motor/claim/utility/ClaimConstants.java
+git add src/main/java/com/lgi/motor/claim/helper/PopulateClaimDataObject.java
+git status
