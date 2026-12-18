@@ -27,3 +27,8 @@ objectToXml(intimationObjServiceResult)
 SELECT visof_claim_no, oem_name, claim_status, last_updated_timestamp
 FROM claimintimationdtls
 WHERE visof_claim_no IN ('LGICSKTEST1812','LGICSKTEST1813','ESTTEST1812');
+===================
+SELECT visof_claim_no,
+       gc_claim_registration_request_xml IS NOT NULL AS gc_reg_saved
+FROM claimgcintegrationdtls
+WHERE visof_claim_no IN ('LGICSKTEST1812','LGICSKTEST1813','ESTTEST1812');
