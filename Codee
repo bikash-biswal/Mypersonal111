@@ -10,3 +10,9 @@ Maintenance database: STRATEGICOEM_UAT
 Username: SOEMAPPUAT
 Password: application-dev.properties ki line 21 se copy kariye (spring.postgres.datasource.password= ke baad wala)
 Save
+=======================
+SELECT visof_claim_no, ins_policy_no, claim_status
+FROM claimintimationdtls
+WHERE visof_claim_no LIKE 'LGICSK%'
+ORDER BY last_updated_timestamp DESC
+LIMIT 10;
