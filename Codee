@@ -88,3 +88,5 @@ objectToXml(intimationObjServiceResult)
             if (userData.getGarageCode() == null || userData.getGarageCode().trim().isEmpty()) {
                 userData.setGarageCode("G001");
             }
+============================================
+git diff src/main/java/com/lgi/motor/claim/helper/PopulateClaimDataObject.java
