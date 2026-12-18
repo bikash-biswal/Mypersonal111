@@ -80,3 +80,5 @@ http://localhost:8083/api/lgi/motor/claims/claimIntimation
 }
 ======================
 claimRegistVisofInputObj.getDealerCode()
+=====================
+userData.getGarageCode()
