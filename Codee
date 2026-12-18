@@ -1,1 +1,12 @@
-java.util.Arrays.toString(com.lgi.motor.claim.utility.ClaimConstants.getOemList())
+UAT server add kariye:
+
+Servers pe right-click → Register → Server…
+General tab:
+Name: STRATEGICOEM_UAT
+Connection tab:
+Host: intl-apac-in-gha-soem-postgres-sql0.cluster-cfpyeiglsbyc.ap-south-1.rds.amazonaws.com
+Port: 5432
+Maintenance database: STRATEGICOEM_UAT
+Username: SOEMAPPUAT
+Password: application-dev.properties ki line 21 se copy kariye (spring.postgres.datasource.password= ke baad wala)
+Save
