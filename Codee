@@ -114,3 +114,5 @@ git commit -m "SOEM: Send dealer code as garageCode to GC for SKODA/VW and avoid
 git push origin Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
 =====================
 git show HEAD -- src/main/java/com/lgi/motor/claim/utility/ClaimConstants.java
+=====================
+git push origin Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
