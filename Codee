@@ -14,3 +14,5 @@ WHERE visof_claim_no IN ('EST202342340','EST2025010789','EST202501237','EST20276
 SELECT claim_input_request::text
 FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'EST202767341';
+===============
+"estimateNo": "ESTTEST1812"
