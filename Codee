@@ -90,3 +90,5 @@ objectToXml(intimationObjServiceResult)
             }
 ============================================
 git diff src/main/java/com/lgi/motor/claim/helper/PopulateClaimDataObject.java
+===============
+"VISOFClaimNo": "LGICSKTEST1813"
