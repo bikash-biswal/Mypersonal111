@@ -95,3 +95,12 @@ git diff src/main/java/com/lgi/motor/claim/helper/PopulateClaimDataObject.java
 ===============
 "VISOFClaimNo": "LGICSKTEST1813"
 ======================objectToXml(intimationObjServiceResult)
+=================================================================================================
+SELECT visof_claim_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE visof_claim_no LIKE 'LGICSKTEST%';
+=================================================================================================
+SELECT visof_claim_no, claim_status,
+       gc_claim_registration_request_xml IS NOT NULL AS gc_reg_saved
+FROM claimgcintegrationdtls
+WHERE visof_claim_no LIKE 'LGICSKTEST%';
