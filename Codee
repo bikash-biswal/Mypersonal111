@@ -24,6 +24,8 @@ WHERE visof_claim_no IN ('LGICSK110988', 'LGICSK101059', 'LGICSK000089');
 ================
 SELECT claim_input_request_string
 FROM claimgcintegrationdtls
+==============
+objectToXml(intimationObjServiceResult)
 WHERE visof_claim_no = 'LGICSK110988';
 ====================
 
