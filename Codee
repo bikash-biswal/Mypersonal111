@@ -4,3 +4,9 @@ JOIN claimgcintegrationdtls gi ON gi.visof_claim_no = ci.visof_claim_no
 WHERE ci.oem_name = 'MARUTI'
 ORDER BY ci.last_updated_timestamp DESC
 LIMIT 1;
+==========================
+SELECT visof_claim_no,
+       claim_input_request ->> 'dealerCode' AS dealer_code,
+       substring(gc_claim_registration_request_xml::text from '<garageCode>([^<]*)</garageCode>') AS garage_code_sent
+FROM claimgcintegrationdtls
+WHERE visof_claim_no IN ('EST202342340','EST2025010789','EST202501237','EST202767341');
