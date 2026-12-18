@@ -21,3 +21,5 @@ WHERE visof_claim_no = 'EST202767341';
 http://localhost:8083/api/lgi/motor/claims/claim/intimation
 ===================
 intimationObjServiceResult.getClaimData().getGarageCode()
+
+objectToXml(intimationObjServiceResult)
