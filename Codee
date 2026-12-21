@@ -3,3 +3,15 @@ https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/pull/new/Develo
 Release/Release-1.0.1-04122026-Maruti_Changes
 =============================================================
 SOEM: Send dealer code as garageCode to GC for SKODA/VW, avoid G001 overwrite
+-=-==============================================
+**Issue:** For SKODA claims, garageCode was not sent in the GC claim registration request, so Repairer Details were blank in GC.
+
+**Root cause:**
+1. SKODA was not in ClaimConstants.oemList, so dealer code was never set as garageCode.
+2. When loss location is null, the fallback block overwrote garageCode with dummy "G001".
+
+**Changes:**
+1. ClaimConstants.java – added "SKODA" (and "VOLKSWAGEN", same VISoF flow) to oemList.
+2. PopulateClaimDataObject.java – "G001" is set only when garageCode is null/empty.
+
+**Note:** Change 2 is in common code (also used by Maruti/Honda) – actual dealer code will no longer be overwritten with G001.
