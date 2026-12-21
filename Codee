@@ -17,3 +17,8 @@ SOEM: Send dealer code as garageCode to GC for SKODA/VW, avoid G001 overwrite
 **Note:** Change 2 is in common code (also used by Maruti/Honda) – actual dealer code will no longer be overwritten with G001.
 =============================
 Hi Aadesh, Skoda garageCode fix ka PR raise kar diya hai (#118). Please review kar lena.
+=================================================
+SELECT ins_claim_no, claim_status, last_updated_timestamp
+FROM claimreversesyncdtls
+WHERE ins_claim_no IN ('<claim1>','<claim2>', ...)
+ORDER BY claim_status;
