@@ -15,3 +15,5 @@ SOEM: Send dealer code as garageCode to GC for SKODA/VW, avoid G001 overwrite
 2. PopulateClaimDataObject.java – "G001" is set only when garageCode is null/empty.
 
 **Note:** Change 2 is in common code (also used by Maruti/Honda) – actual dealer code will no longer be overwritten with G001.
+=============================
+Hi Aadesh, Skoda garageCode fix ka PR raise kar diya hai (#118). Please review kar lena.
