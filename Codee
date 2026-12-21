@@ -27,3 +27,19 @@ SELECT ins_claim_no, claim_status, last_updated_timestamp
 FROM claimreversesyncdtls
 WHERE ins_claim_no IN ('200701201126110324601','200401201126110217601')
 ORDER BY claim_status;
+===============================================
+===================================================================
+======================================================
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE visof_claim_no = 'LVGITMINCLM012693';
+======================================
+SELECT visof_claim_no,
+       claim_intimation_response->'statusDetails'->>'statusDescription' AS error_msg
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'LVGITMINCLM012693';
+====================================================
+SELECT visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_policy_no = '201130110826870383901000';
+
