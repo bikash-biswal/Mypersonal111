@@ -42,4 +42,6 @@ WHERE visof_claim_no = 'LVGITMINCLM012693';
 SELECT visof_claim_no, ins_claim_no, claim_status, last_updated_timestamp
 FROM claimintimationdtls
 WHERE ins_policy_no = '201130110826870383901000';
+=================================================================
+LVGITMINCLM012693
 
