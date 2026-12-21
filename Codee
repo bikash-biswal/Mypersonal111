@@ -1,3 +1,5 @@
 https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/pull/new/Developer/Dev-SOEM_Skoda_GarageCode_Fix-18122026
 =================================================================
 Release/Release-1.0.1-04122026-Maruti_Changes
+=============================================================
+SOEM: Send dealer code as garageCode to GC for SKODA/VW, avoid G001 overwrite
