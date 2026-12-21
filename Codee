@@ -22,3 +22,8 @@ SELECT ins_claim_no, claim_status, last_updated_timestamp
 FROM claimreversesyncdtls
 WHERE ins_claim_no IN ('<claim1>','<claim2>', ...)
 ORDER BY claim_status;
+========================
+SELECT ins_claim_no, claim_status, last_updated_timestamp
+FROM claimreversesyncdtls
+WHERE ins_claim_no IN ('200701201126110324601','200401201126110217601')
+ORDER BY claim_status;
