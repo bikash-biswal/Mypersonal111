@@ -51,4 +51,17 @@ SELECT visof_claim_no, ins_policy_no, oem_name, claim_status, last_updated_times
 FROM claimintimationdtls
 WHERE visof_claim_no = 'LVGITMICLM163616'
    OR ins_policy_no = '201130110826870383901000';
+   ===============================
+
+
+   Hi Saurav,
+
+We have checked policy 201130110826870383901000 (Tata claim LVGITMICLM163616).
+
+The policy is available in GC (Status: Renewal Collected, Policy Start Date: 18/12/2026). However, when Tata sent the claim intimation on 19-Dec-2026, the GC ADG policy lookup returned no data for this policy. Due to this, the claim was not registered and the Tata portal showed "Error in IC service".
+
+This needs to be checked from the GC side. Kindly raise it with the GC team. Once the policy is available in the ADG lookup, the dealer can retry the claim registration.
+
+Regards,
+Rakesh Kumar Sahu
 
