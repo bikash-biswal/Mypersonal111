@@ -64,4 +64,7 @@ This needs to be checked from the GC side. Kindly raise it with the GC team. Onc
 
 Regards,
 Rakesh Kumar Sahu
-
+===========================================
+Hi Saurav, for policy 201130110826870383901000 the policy is available in GC, but the ADG policy lookup is returning no data, so Tata claim registration is failing. Please raise it with the GC team.
+====
+Release/Release-1.0.0-21122026-EDM
