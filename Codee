@@ -45,3 +45,10 @@ WHERE ins_policy_no = '201130110826870383901000';
 =================================================================
 LVGITMINCLM012693
 
+==========================
+
+SELECT visof_claim_no, ins_policy_no, oem_name, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE visof_claim_no = 'LVGITMICLM163616'
+   OR ins_policy_no = '201130110826870383901000';
+
