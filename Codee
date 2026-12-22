@@ -7,3 +7,10 @@ SELECT *
 FROM claimintimationdtls
 WHERE visof_claim_no = 'EST202767980'
    OR ins_policy_no = '201140040125870026900000';
+
+   ==============
+
+   SELECT gc_claim_estimation_request_xml::text  AS estimation_request,
+       gc_claim_estimation_response_xml::text AS estimation_response
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'EST202767980';
