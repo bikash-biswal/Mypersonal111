@@ -69,6 +69,8 @@ SOURCE "/aws/ecs/claim" START=-1d END=0s
 | stats count_distinct(claim) as claims by event
 ==========================================================================================
 =IFERROR(VLOOKUP(D2, '[file ka naam].csv'!A:B, 2, FALSE), "No log")
+
+=IFERROR(VLOOKUP(D2&"",Sheet2!A:B,2,FALSE),"No log")
 ========================
 SOURCE "/aws/ecs/claim" START=-1d END=0s
 | fields @timestamp, @message
