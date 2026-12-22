@@ -14,3 +14,8 @@ WHERE visof_claim_no = 'EST202767980'
        gc_claim_estimation_response_xml::text AS estimation_response
 FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'EST202767980';
+
+============
+GC_Estimation_Request.xml
+================================
+GC_Estimation_Response.xml
