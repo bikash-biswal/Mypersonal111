@@ -14,3 +14,6 @@ WHERE visof_claim_no = 'EST202767980'
        final_assessment_response::text       AS final_assess_res
 FROM claimreversesyncdtls
 WHERE visof_claim_no = 'EST202767980';
+
+========================
+?"500303201126110206601" ?"O_PARAMS_LST" ?"O_ERR_MSG"
