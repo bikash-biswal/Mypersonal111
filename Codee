@@ -2,3 +2,12 @@ https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/pull/118
 
 ==============
 Hi Aadesh, Skoda garageCode fix ka PR raise kiya hai, please review kar lena.
+==================
+
+SELECT claim_status, COUNT(*)
+FROM claimreversesyncdtls
+WHERE ins_claim_no IN ( <Excel ke claim numbers> )
+GROUP BY claim_status
+ORDER BY 2 DESC;
+=================
+="'"&B2&"',"
