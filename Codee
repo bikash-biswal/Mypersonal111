@@ -18,3 +18,5 @@ Rakesh Kumar Sahu
 PROD Deployment – Skoda garageCode fix (Repairer Details blank in GC)
 ===
 Hi Atharva, I've sent the PROD deployment mail for the Skoda garageCode fix (IM714312, Problem Record 6095, PR #118). Could you please check and raise the JIRA?
+
+Not critical, but business is waiting. Next PROD window is fine.
