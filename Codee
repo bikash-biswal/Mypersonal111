@@ -42,3 +42,5 @@ FROM claimreversesyncdtls
 WHERE ins_claim_no IN ( <yahan paste> )
 GROUP BY claim_status
 ORDER BY 2 DESC;
+======================
+analysis in progress. Will share confirmed RCA by tomorrow EOD
