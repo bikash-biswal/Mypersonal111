@@ -1,52 +1,16 @@
-https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/pull/118
+Hi @Chaudhary, Atharva,
 
-==============
-Hi Aadesh, Skoda garageCode fix ka PR raise kiya hai, please review kar lena.
-==================
+The fix for the Skoda Repairer Details issue (IM714312, Problem Record 6095) is ready for PROD deployment.
 
-SELECT claim_status, COUNT(*)
-FROM claimreversesyncdtls
-WHERE ins_claim_no IN ( <Excel ke claim numbers> )
-GROUP BY claim_status
-ORDER BY 2 DESC;
-=================
-="'"&B2&"',"
-=========================
-Skoda/VW claims – garageCode not sent to GC, Repairer Details blank (linked IM714312)
-=========================================================
+Changes:
 
+Added SKODA and VOLKSWAGEN to the OEM list, so the dealer code is sent as garage code to GC.
+Dummy garage code "G001" is now set only when the garage code is empty, so the actual dealer code is not overwritten.
 
-Linked Incident: IM714312
-Claim: OD-200104201126110275301 (VISoF: LGICSK001647) – SKODA
+Release branch: Release/Release-1.0.2-22122026-Skoda_GarageCode
+The change has been validated by Raj.
 
-Issue:
-For SKODA/VW claims, Repairer Details are blank in the GC intimation automailer because garageCode is not sent in the GC claim registration request.
+@Chaudhary, Atharva, please obtain the required approval for the fix and create a JIRA ticket for the PROD deployment.
 
-Timeline:
-- 11-Dec-2026: Issue reported by Saurav Sengupta. GC team (Akash Biswas) confirmed from the GC request/response XML that the garage field is not present and asked to check with the OEM/SOEM side.
-- 16-Dec-2026: IM714312 was resolved with the initial analysis that the dealer workshop mapping was not available in ADG (REG-WORKSHOP-INFO) for SKODA.
-- 17/18-Dec-2026: Further analysis of SOEM code showed the root cause is on the SOEM side (the ADG analysis was not the actual cause).
-
-Root cause (SOEM side):
-1. SKODA/VOLKSWAGEN were not present in oemList, so the dealer code received from the OEM was not mapped to garageCode.
-2. When loss location is null, the fallback logic overwrote garageCode with dummy "G001".
-Impact: All SKODA claims since Jun-2026 (~149 claims) have garageCode null/G001 in GC.
-
-Fix:
-Code change done and locally tested (Skoda dealer code 20330 sent as garageCode; Maruti unchanged).
-GitHub PR #118 raised and under review.
-
-Next steps:
-Review → UAT deployment → UAT validation (check GC returns garage name) → Prod deployment.
-
-=================================
-Hi Saurav, for the Skoda Repairer Details issue (IM714312), I've raised Problem Record 6095 to track the fix. Will update you once it is deployed.
-
-==============
-
-git checkout -b Release/Release-1.0.2-22122026-Skoda_GarageCode
-
-=====================================================================================
-git checkout -b Release/Release-1.0.2-22122026-Skoda_GarageCode
-==
-git push -u origin Release/Release-1.0.2-22122026-Skoda_GarageCode
+Thanks & Regards,
+Rakesh Kumar Sahu
