@@ -32,3 +32,22 @@ WHERE table_name = 'claimreversesyncdtls'
 ORDER BY ordinal_position;
 =========================
 SELECT visof_claim_no, claim_status FROM claimintimationdtls WHERE visof_claim_no = 'EST202767980';
+
+===============================
+-- 1. Claim table
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status
+FROM claimintimationdtls
+WHERE visof_claim_no = 'EST202767980'
+   OR ins_policy_no = '201140040125870026900000';
+   ====================================
+   -- 2. Reverse sync table
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status
+FROM claimreversesyncdtls
+WHERE visof_claim_no = 'EST202767980'
+   OR ins_policy_no = '201140040125870026900000';
+   ========================
+   -- 3. Non-MI table (agar yeh Non-MI claim hai)
+SELECT *
+FROM nonoemintimationdtls
+WHERE nonoemintimationdtls::text LIKE '%201140040125870026900000%'
+LIMIT 5;
