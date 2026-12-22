@@ -44,3 +44,10 @@ GROUP BY claim_status
 ORDER BY 2 DESC;
 ======================
 analysis in progress. Will share confirmed RCA by tomorrow EOD
+
+================
+fields @timestamp, @message
+| filter @message like /MarutiReverseClaimTransformer/
+| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
+| filter ispresent(event)
+| stats count(*) as lines by event
