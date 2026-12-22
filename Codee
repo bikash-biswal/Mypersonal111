@@ -69,3 +69,12 @@ SOURCE "/aws/ecs/claim" START=-1d END=0s
 | stats count_distinct(claim) as claims by event
 ==========================================================================================
 =IFERROR(VLOOKUP(D2, '[file ka naam].csv'!A:B, 2, FALSE), "No log")
+========================
+SOURCE "/aws/ecs/claim" START=-1d END=0s
+| fields @timestamp, @message
+| filter @message like /MarutiReverseClaimTransformer/
+| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
+| filter ispresent(event)
+| parse @message /(?<claim>\d{21})/
+| stats latest(event) as last_event by claim
+| limit 10000
