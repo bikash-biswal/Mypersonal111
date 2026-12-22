@@ -11,3 +11,5 @@ GROUP BY claim_status
 ORDER BY 2 DESC;
 =================
 ="'"&B2&"',"
+=========================
+Skoda/VW claims – garageCode not sent to GC, Repairer Details blank (linked IM714312)
