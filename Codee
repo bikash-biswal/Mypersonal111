@@ -1,19 +1,9 @@
-SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status, last_updated_timestamp
-FROM claimreversesyncdtls
-WHERE visof_claim_no = 'EST202767980'
-   OR ins_policy_no = '201140040125870026900000';
-
-   ================================
-
-   SELECT visof_claim_no, ins_claim_no, claim_status,
-       claim_assessment_request::text        AS assessment_req,
-       claim_assessment_response::text       AS assessment_res,
-       surveyor_assessment_request_xml::text  AS surveyor_assess_req_xml,
-       surveyor_assessment_response_xml::text AS surveyor_assess_res_xml,
-       final_assessment_request::text        AS final_assess_req,
-       final_assessment_response::text       AS final_assess_res
-FROM claimreversesyncdtls
+SELECT *
+FROM claimgcintegrationdtls
 WHERE visof_claim_no = 'EST202767980';
 
-========================
-?"500303201126110206601" ?"O_PARAMS_LST" ?"O_ERR_MSG"
+===================================
+SELECT *
+FROM claimintimationdtls
+WHERE visof_claim_no = 'EST202767980'
+   OR ins_policy_no = '201140040125870026900000';
