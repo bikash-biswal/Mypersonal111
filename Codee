@@ -51,3 +51,10 @@ fields @timestamp, @message
 | parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
 | filter ispresent(event)
 | stats count(*) as lines by event
+==========================================
+SOURCE "/aws/ecs/claim" START=-1d END=0s
+| fields @timestamp, @message
+| filter @message like /MarutiReverseClaimTransformer/
+| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
+| filter ispresent(event)
+| stats count(*) as lines by event
