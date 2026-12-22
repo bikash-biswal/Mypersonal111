@@ -1,53 +1,16 @@
-Hi @Chaudhary, Atharva,
-
-The fix for the Skoda Repairer Details issue (IM714312, Problem Record 6095) is ready for PROD deployment.
-
-Changes:
-
-Added SKODA and VOLKSWAGEN to the OEM list, so the dealer code is sent as garage code to GC.
-Dummy garage code "G001" is now set only when the garage code is empty, so the actual dealer code is not overwritten.
-
-Release branch: Release/Release-1.0.2-22122026-Skoda_GarageCode
-The change has been validated by Raj.
-
-@Chaudhary, Atharva, please obtain the required approval for the fix and create a JIRA ticket for the PROD deployment.
-
-Thanks & Regards,
-Rakesh Kumar Sahu
-===========================
-PROD Deployment – Skoda garageCode fix (Repairer Details blank in GC)
-===
-Hi Atharva, I've sent the PROD deployment mail for the Skoda garageCode fix (IM714312, Problem Record 6095, PR #118). Could you please check and raise the JIRA?
-
-Not critical, but business is waiting. Next PROD window is fine.
-========================================
-SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status
-FROM claimintimationdtls
-WHERE visof_claim_no = 'EST202767980';
-=================================================
-
-SELECT column_name, data_type
-FROM information_schema.columns
-WHERE table_name = 'claimreversesyncdtls'
-ORDER BY ordinal_position;
-=========================
-SELECT visof_claim_no, claim_status FROM claimintimationdtls WHERE visof_claim_no = 'EST202767980';
-
-===============================
--- 1. Claim table
-SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status
-FROM claimintimationdtls
-WHERE visof_claim_no = 'EST202767980'
-   OR ins_policy_no = '201140040125870026900000';
-   ====================================
-   -- 2. Reverse sync table
-SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, claim_status, last_updated_timestamp
 FROM claimreversesyncdtls
 WHERE visof_claim_no = 'EST202767980'
    OR ins_policy_no = '201140040125870026900000';
-   ========================
-   -- 3. Non-MI table (agar yeh Non-MI claim hai)
-SELECT *
-FROM nonoemintimationdtls
-WHERE nonoemintimationdtls::text LIKE '%201140040125870026900000%'
-LIMIT 5;
+
+   ================================
+
+   SELECT visof_claim_no, ins_claim_no, claim_status,
+       claim_assessment_request::text        AS assessment_req,
+       claim_assessment_response::text       AS assessment_res,
+       surveyor_assessment_request_xml::text  AS surveyor_assess_req_xml,
+       surveyor_assessment_response_xml::text AS surveyor_assess_res_xml,
+       final_assessment_request::text        AS final_assess_req,
+       final_assessment_response::text       AS final_assess_res
+FROM claimreversesyncdtls
+WHERE visof_claim_no = 'EST202767980';
