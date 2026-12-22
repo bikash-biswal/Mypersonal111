@@ -36,3 +36,9 @@ Regards,
 Rakesh Kumar Sahu
 ===============================
 ="'"&D2&"',"
+========================
+SELECT claim_status, COUNT(*)
+FROM claimreversesyncdtls
+WHERE ins_claim_no IN ( <yahan paste> )
+GROUP BY claim_status
+ORDER BY 2 DESC;
