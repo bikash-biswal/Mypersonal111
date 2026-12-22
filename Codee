@@ -38,3 +38,6 @@ GitHub PR #118 raised and under review.
 
 Next steps:
 Review → UAT deployment → UAT validation (check GC returns garage name) → Prod deployment.
+
+=================================
+Hi Saurav, for the Skoda Repairer Details issue (IM714312), I've raised Problem Record 6095 to track the fix. Will update you once it is deployed.
