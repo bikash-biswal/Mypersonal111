@@ -41,3 +41,7 @@ Review → UAT deployment → UAT validation (check GC returns garage name) → 
 
 =================================
 Hi Saurav, for the Skoda Repairer Details issue (IM714312), I've raised Problem Record 6095 to track the fix. Will update you once it is deployed.
+
+==============
+
+git checkout -b Release/Release-1.0.2-22122026-Skoda_GarageCode
