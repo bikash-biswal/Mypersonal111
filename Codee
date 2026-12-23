@@ -126,3 +126,5 @@ https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/compare/Release
 ====================
 =======
 https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/compare/Release/Release-1.0.1-04122026-Maruti_Changes...Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
+================
+reinspectionDate != null && !reinspectionDate.trim().isEmpty()
