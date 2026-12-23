@@ -8,3 +8,18 @@ SOURCE "/aws/ecs/claim" START=-1h END=0s
 | stats count(*) as cnt by @message
 | sort cnt desc
 | limit 20
+=====================
+Hi Saurav,
+
+We have analysed the 235 Maruti paid/closed stuck claims shared by Bhumika. Findings:
+
+1.  201 claims (86%): our reverse sync scheduler is failing for these claims during processing (re-inspection check step), so they are not moving to settlement. This is on the SOEM side, and we are identifying the exact cause to fix it.
+2.  19 claims: the GC claim status lookup is not returning "Paid", so the settlement is not triggered. This needs to be checked from the GC side.
+3.  15 claims: these claims are not being picked by the scheduler (no recent processing logs). We are checking the reason.
+
+Also, the integration currently runs on a scheduled basis (Maruti every 1–2 hours), not real-time. The T+1/T+3 delay is mainly due to point 1.
+
+We will share the confirmed RCA and fix plan by today EOD.
+
+Regards,
+Rakesh Kumar Sahu
