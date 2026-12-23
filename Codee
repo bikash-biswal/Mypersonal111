@@ -113,4 +113,6 @@ FROM claimintimationdtls
 WHERE ins_claim_no = '301401201325190017801';
 =============================================================
 git checkout -- src/main/java/com/lgi/motor/claim/transformer/MarutiReverseClaimTransformer.java
+==========================
+https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/pull/new/Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
 
