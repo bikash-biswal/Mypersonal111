@@ -87,3 +87,11 @@ git checkout -b Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
 
 =========================
 git diff src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
+=================================
+===================================================================
+git add src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
+
+git commit -m "SOEM Maruti: accept reinspection date with optional time from ADG"
+
+git push -u origin Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
+==================================================================
