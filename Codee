@@ -15,3 +15,7 @@ SOURCE "/aws/ecs/claim" START=-1h END=0s
 | stats count(*) as cnt by @message
 | sort cnt desc
 | limit 20
+==================
+SELECT ins_claim_no, claim_status, last_updated_timestamp
+FROM claimreversesyncdtls
+WHERE ins_claim_no = '400701201126110152201';
