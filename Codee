@@ -23,3 +23,5 @@ WHERE ins_claim_no = '400701201126110152201';
 ?"400701201126110152201" ?"DateTimeParseException" ?"ADGProcedureCall.java:1283"
 =================
 200701201126110324601
+===============
+Raj, 2 claims check kiye (400701201126110152201, 200701201126110324601). Dono har ghante ADGProcedureCall.java:1283 pe DateTimeParseException de rahe hain, kyunki reinspection date time ke saath aa rahi hai (15/12/2026 17:00). Fix: pattern d/M/uuuu[ H:m[:s]]. Kar doon?
