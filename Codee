@@ -133,3 +133,7 @@ git diff src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
 ===========================
 ===================================
 git commit -m "SOEM Maruti: skip empty reinspection date"
+
+git commit -m "SOEM Maruti: skip empty reinspection date"
+
+git push
