@@ -107,4 +107,8 @@ http://localhost:8083/api/lgi/motor/claims/runReverseClaim
 SELECT ins_claim_no, claim_status, last_updated_timestamp
 FROM claimreversesyncdtls
 WHERE ins_claim_no = '301401201325190017801';
+====================================
+SELECT ins_claim_no, visof_claim_no, claim_status, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_claim_no = '301401201325190017801';
 
