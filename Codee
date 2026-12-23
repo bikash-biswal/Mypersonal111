@@ -33,3 +33,38 @@ There is a premium mismatch for PBN number <PBN number>. I've attached 4 files f
 =============================
 .parse(reinspectionDate.trim(),
         DateTimeFormatter.ofPattern("d/M/uuuu[ H:m[:s]]"))
+
+        ===============================================
+        =============================================
+        package com.lgi.motor.claim;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+public class TempDateCheck {
+    public static void main(String[] args) {
+        String[] adgValues = {
+            "15/12/2026 17:00",   // claim 400701201126110152201 (prod)
+            "11/12/2026 12:01",   // claim 200701201126110324601 (prod)
+            "19/12/2026 17:00",
+            "15/12/2026",         // purana format (bina time)
+            "15/12/2026 17:00:00"
+        };
+        for (String v : adgValues) {
+            // OLD pattern
+            try {
+                System.out.println("OLD " + v + " -> " +
+                    LocalDate.parse(v.trim(), DateTimeFormatter.ofPattern("d/M/uuuu")));
+            } catch (Exception e) {
+                System.out.println("OLD " + v + " -> FAIL: " + e.getMessage());
+            }
+            // NEW pattern (jo code mein lagaya)
+            try {
+                System.out.println("NEW " + v + " -> " +
+                    LocalDate.parse(v.trim(), DateTimeFormatter.ofPattern("d/M/uuuu[ H:m[:s]]")));
+            } catch (Exception e) {
+                System.out.println("NEW " + v + " -> FAIL: " + e.getMessage());
+            }
+        }
+    }
+}
