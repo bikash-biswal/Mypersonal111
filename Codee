@@ -1,82 +1,10 @@
-SELECT *
-FROM claimgcintegrationdtls
-WHERE visof_claim_no = 'EST202767980';
-
-===================================
-SELECT *
-FROM claimintimationdtls
-WHERE visof_claim_no = 'EST202767980'
-   OR ins_policy_no = '201140040125870026900000';
-
-   ==============
-
-   SELECT gc_claim_estimation_request_xml::text  AS estimation_request,
-       gc_claim_estimation_response_xml::text AS estimation_response
-FROM claimgcintegrationdtls
-WHERE visof_claim_no = 'EST202767980';
-
-============
-GC_Estimation_Request.xml
-================================
-GC_Estimation_Response.xml
-====================
-
-Hi Saurav,
-
-Please find attached the GC estimation (assessment stage) request and response XML from UAT for the below case:
-
-Estimate No: EST202767980
-Policy No: 201140040125870026900000
-GC Claim No: 400401201126110089601
-Date: 02-Dec-2026 13:22
-
-In this case, claim validation, intimation and registration were successful in GC. The failure occurred at the Claim Estimation Save step, with the response: "Due To Some Internal Problem Unable To Save The Registration Details Information; Error In Calling Procedure!!!"
-
-Regards,
-Rakesh Kumar Sahu
-===============================
-="'"&D2&"',"
-========================
-SELECT claim_status, COUNT(*)
-FROM claimreversesyncdtls
-WHERE ins_claim_no IN ( <yahan paste> )
-GROUP BY claim_status
-ORDER BY 2 DESC;
-======================
-analysis in progress. Will share confirmed RCA by tomorrow EOD
-
-================
-fields @timestamp, @message
-| filter @message like /MarutiReverseClaimTransformer/
-| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
-| filter ispresent(event)
-| stats count(*) as lines by event
-==========================================
-SOURCE "/aws/ecs/claim" START=-1d END=0s
+=COUNTIF(M2:M236,"Error processing claim")
+=COUNTIF(M2:M236,"Claim Settlement Data Unavailable")
+=COUNTIF(M2:M236,"No log")
+=========================================
+SOURCE "/aws/ecs/claim" START=-1h END=0s
 | fields @timestamp, @message
-| filter @message like /MarutiReverseClaimTransformer/
-| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
-| filter ispresent(event)
-| stats count(*) as lines by event
-=======================
-
-SOURCE "/aws/ecs/claim" START=-1d END=0s
-| fields @timestamp, @message
-| filter @message like /MarutiReverseClaimTransformer/
-| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
-| filter ispresent(event)
-| parse @message /(?<claim>\d{21})/
-| stats count_distinct(claim) as claims by event
-==========================================================================================
-=IFERROR(VLOOKUP(D2, '[file ka naam].csv'!A:B, 2, FALSE), "No log")
-
-=IFERROR(VLOOKUP(D2&"",Sheet2!A:B,2,FALSE),"No log")
-========================
-SOURCE "/aws/ecs/claim" START=-1d END=0s
-| fields @timestamp, @message
-| filter @message like /MarutiReverseClaimTransformer/
-| parse @message /(?<event>Claim Settlement Data Unavailable|Error processing claim|Settlement Request)/
-| filter ispresent(event)
-| parse @message /(?<claim>\d{21})/
-| stats latest(event) as last_event by claim
-| limit 10000
+| filter @message like /Exception|Caused by/
+| stats count(*) as cnt by @message
+| sort cnt desc
+| limit 20
