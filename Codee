@@ -84,3 +84,6 @@ git pull origin Release/Release-1.0.1-04122026-Maruti_Changes
 =========================
 
 git checkout -b Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
+
+=========================
+git diff src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
