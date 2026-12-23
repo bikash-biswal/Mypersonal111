@@ -30,3 +30,6 @@ I need the GC to BRMS request and response for a PBN number.
 
 =====================
 There is a premium mismatch for PBN number <PBN number>. I've attached 4 files for reference. Could you please check why the premium is not matching?
+=============================
+.parse(reinspectionDate.trim(),
+        DateTimeFormatter.ofPattern("d/M/uuuu[ H:m[:s]]"))
