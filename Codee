@@ -19,3 +19,5 @@ SOURCE "/aws/ecs/claim" START=-1h END=0s
 SELECT ins_claim_no, claim_status, last_updated_timestamp
 FROM claimreversesyncdtls
 WHERE ins_claim_no = '400701201126110152201';
+=================
+?"400701201126110152201" ?"DateTimeParseException" ?"ADGProcedureCall.java:1283"
