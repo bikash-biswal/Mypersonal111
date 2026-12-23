@@ -130,3 +130,6 @@ https://github.com/lmigtech/intl-apac-in-gha-soem-claims-service/compare/Release
 reinspectionDate != null && !reinspectionDate.trim().isEmpty()
 =======================================================
 git diff src/main/java/com/lgi/motor/claim/repository/ADGProcedureCall.java
+===========================
+===================================
+git commit -m "SOEM Maruti: skip empty reinspection date"
