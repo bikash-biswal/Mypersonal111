@@ -21,3 +21,5 @@ FROM claimreversesyncdtls
 WHERE ins_claim_no = '400701201126110152201';
 =================
 ?"400701201126110152201" ?"DateTimeParseException" ?"ADGProcedureCall.java:1283"
+=================
+200701201126110324601
