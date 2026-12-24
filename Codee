@@ -169,3 +169,16 @@ SELECT column_name
 FROM information_schema.columns
 WHERE table_name = 'nonoemintimationdtls'
 ORDER BY ordinal_position;
+================================================================
+SELECT ins_claim_no, oem_name, claim_status, intimation_through,
+       request_timestamp, last_updated_timestamp,
+       (non_mg_byd_intimation_request  IS NOT NULL) AS mg_req,
+       (non_mg_byd_intimation_response IS NOT NULL) AS mg_res,
+       non_mg_byd_intimation_response::text         AS mg_response
+FROM nonoemintimationdtls
+WHERE ins_claim_no IN (
+ '400702202526110020701','400201201126110449301','400201201126110458401',
+ '500101201126110701201','500101201126110721901','500101201126110729901',
+ '400601201126110215401','200504201126110251901','500202201126110100401',
+ '500401201126110243701','500401201126110301701'
+);
