@@ -164,3 +164,8 @@ WHERE ins_claim_no IN (
  '400601201126110215401','200504201126110251901','500202201126110100401',
  '500401201126110243701','500401201126110301701'
 );
+==================================================================
+SELECT column_name
+FROM information_schema.columns
+WHERE table_name = 'nonoemintimationdtls'
+ORDER BY ordinal_position;
