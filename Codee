@@ -21,3 +21,12 @@ WHERE c.stage = 'failed'
   AND c.gc_sync_error LIKE '%Unable to Sync Policy Number Due to Premium Mismatch%';
   ============
   I had shared 5 BPNs, but I've received details for only 3. Could you please share the remaining 2 as well?
+  =======================================
+  SELECT SUBSTRING_INDEX(c.gc_sync_error, '\n', 1) AS error_type,
+       COUNT(*) AS total_cases
+FROM partner_policy_db.common_policy_details c
+INNER JOIN partner_policy_db.motor_policy_details mp ON c.policy_number = mp.policy_number
+WHERE c.stage = 'failed'
+  AND c.gc_sync_error IS NOT NULL
+GROUP BY error_type
+ORDER BY total_cases DESC;
