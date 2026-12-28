@@ -30,3 +30,14 @@ WHERE c.stage = 'failed'
   AND c.gc_sync_error IS NOT NULL
 GROUP BY error_type
 ORDER BY total_cases DESC;
+==========================
+SELECT SUBSTRING_INDEX(c.gc_sync_error, '\n', 1) AS error_type,
+       COUNT(*) AS total_cases,
+       GROUP_CONCAT(c.policy_number SEPARATOR ', ') AS policy_numbers,
+       GROUP_CONCAT(c.quotation_number SEPARATOR ', ') AS quotation_numbers
+FROM partner_policy_db.common_policy_details c
+INNER JOIN partner_policy_db.motor_policy_details mp ON c.policy_number = mp.policy_number
+WHERE c.stage = 'failed'
+  AND c.gc_sync_error IS NOT NULL
+GROUP BY error_type
+ORDER BY total_cases DESC;
