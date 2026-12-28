@@ -11,3 +11,11 @@ WHERE policy_number IN (
     '201440030426790137700000',
     '202620050426790103100000'
 );
+===============
+SELECT c.product_type, c.modified_date, c.created_date, c.policy_number, mp.policy_number, c.proposal_number, c.gc_sync_error, c.stage,
+       mp.payment_method, mp.payment_mode, mp.is_qc_required,
+       mp.stage, c.deal_id
+FROM partner_policy_db.common_policy_details c
+INNER JOIN partner_policy_db.motor_policy_details mp ON c.policy_number = mp.policy_number
+WHERE c.stage = 'failed'
+  AND c.gc_sync_error LIKE '%Unable to Sync Policy Number Due to Premium Mismatch%';
