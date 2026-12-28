@@ -41,3 +41,7 @@ WHERE c.stage = 'failed'
   AND c.gc_sync_error IS NOT NULL
 GROUP BY error_type
 ORDER BY total_cases DESC;
+
+============
+201320070426790855400000   (subah wali)
+201230050326790053200000   (Postman wala)
