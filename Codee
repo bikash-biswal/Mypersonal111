@@ -162,6 +162,13 @@ UNION ALL
 SELECT 'claimreversesyncdtls', visof_claim_no, NULL, claim_status
 FROM claimreversesyncdtls
 WHERE visof_claim_no = 'LGICLM463515';
+=====================
+
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, oem_name, claim_status, request_timestamp
+FROM claimintimationdtls
+WHERE oem_name ILIKE '%HYUNDAI%'
+  AND request_timestamp >= '2026-12-29 00:00:00'
+ORDER BY request_timestamp DESC;
 
 
 
