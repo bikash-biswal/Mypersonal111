@@ -124,6 +124,14 @@ For WO 12401 (policy 201150040226790111903000), the add-on plan opted is Plan 34
 202620070226790072700000
 ==============
 Hi Atharva, not aware yet. Is it for MG?
+=======================
+SELECT visof_claim_no, oem_name, claim_status, request_timestamp
+FROM claimintimationdtls
+WHERE ins_claim_no = '400301201126110499801';
+=============================
+SELECT ins_claim_no, oem_name, claim_status, intimation_through
+FROM nonoemintimationdtls
+WHERE ins_claim_no = '400301201126110499801';
 
 
 
