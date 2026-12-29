@@ -136,6 +136,11 @@ WHERE ins_claim_no = '400301201126110499801';
 SELECT visof_claim_no, ins_policy_no, oem_name, claim_status, request_timestamp
 FROM claimintimationdtls
 WHERE ins_policy_no = '201150020125871660100000';
+=============
+SELECT visof_claim_no, ins_policy_no, oem_name, claim_status, request_timestamp
+FROM claimintimationdtls
+WHERE visof_claim_no = 'LGICLM463515'
+   OR ins_policy_no = '202540070125870031101000';
 
 
 
