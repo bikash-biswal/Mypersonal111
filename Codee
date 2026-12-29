@@ -184,6 +184,10 @@ JOIN claimintimationdtls c ON c.ins_claim_no = r.ins_claim_no
 WHERE c.oem_name ILIKE '%HYUNDAI%'
   AND r.last_updated_timestamp >= '2026-12-29 00:00:00'
 ORDER BY r.last_updated_timestamp DESC;
+=============
+SELECT policy_number, cover_name, cover_rate, addon_cover_premium, plan_name, total_addon_cover_premium
+FROM partner_policy_db.motor_policy_addon_details
+WHERE policy_number = '201120020126790518701000';
 
 
 
