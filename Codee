@@ -110,6 +110,8 @@ How can I find out which XML belongs to each policy number?
 SELECT *
 FROM partner_policy_db.motor_policy_addon_details
 WHERE policy_number = '201150040226790111903000';
+===
+For WO 12401 (policy 201150040226790111903000), the add-on plan opted is Plan 34, with covers Depreciation, Consumables and Passenger Assist. Total add-on premium is 6096.4.
 
 
 
