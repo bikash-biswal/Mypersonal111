@@ -106,6 +106,10 @@ How can I find out which XML belongs to each policy number?
 202550010126790639101000
 201120010426790954402000
 201150040226790111903000
+========================
+SELECT *
+FROM partner_policy_db.motor_policy_addon_details
+WHERE policy_number = '201150040226790111903000';
 
 
 
