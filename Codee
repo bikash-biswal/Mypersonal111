@@ -197,6 +197,8 @@ For WO 12405 (policy 201120020126790518701000), the add-on plan opted is Plan 69
 SELECT policy_number, cover_name, cover_rate, addon_cover_premium, plan_name, total_addon_cover_premium
 FROM partner_policy_db.motor_policy_addon_details
 WHERE policy_number = '<WO 12470 ka policy number>';
+=============
+For WO 12470 (policy 201120050226790297801000), the add-on plan opted in SPP is Plan 69, with covers Depreciation, Consumables, Engine Safe, Key Loss, Passenger Assist and Liberty Complete Assistance. Total add-on premium is 6215.44.
 
 
 
