@@ -177,6 +177,13 @@ LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = c.ins_claim_no
 WHERE c.oem_name ILIKE '%HYUNDAI%'
   AND c.request_timestamp >= '2026-12-29 00:00:00'
 ORDER BY c.request_timestamp DESC;
+================
+SELECT r.ins_claim_no, c.visof_claim_no, r.claim_status AS stage, r.last_updated_timestamp
+FROM claimreversesyncdtls r
+JOIN claimintimationdtls c ON c.ins_claim_no = r.ins_claim_no
+WHERE c.oem_name ILIKE '%HYUNDAI%'
+  AND r.last_updated_timestamp >= '2026-12-29 00:00:00'
+ORDER BY r.last_updated_timestamp DESC;
 
 
 
