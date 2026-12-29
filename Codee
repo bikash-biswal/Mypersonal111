@@ -142,6 +142,27 @@ FROM claimintimationdtls
 WHERE visof_claim_no = 'LGICLM463515'
    OR ins_policy_no = '202540070125870031101000';
 
+   ================
+
+   SELECT 'claimintimationdtls' AS tbl, visof_claim_no AS claim_ref, ins_policy_no, claim_status
+FROM claimintimationdtls
+WHERE visof_claim_no = 'LGICLM463515' OR ins_policy_no = '202540070125870031101000'
+
+UNION ALL
+SELECT 'claimgcintegrationdtls', visof_claim_no, NULL, NULL
+FROM claimgcintegrationdtls
+WHERE visof_claim_no = 'LGICLM463515'
+
+UNION ALL
+SELECT 'nonoemintimationdtls', visof_claim_no, ins_policy_no, claim_status
+FROM nonoemintimationdtls
+WHERE visof_claim_no = 'LGICLM463515' OR ins_policy_no = '202540070125870031101000'
+
+UNION ALL
+SELECT 'claimreversesyncdtls', visof_claim_no, NULL, claim_status
+FROM claimreversesyncdtls
+WHERE visof_claim_no = 'LGICLM463515';
+
 
 
 
