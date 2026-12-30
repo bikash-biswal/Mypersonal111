@@ -231,7 +231,8 @@ SELECT COUNT(*) AS total_mg,
 FROM claimintimationdtls c
 LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = c.ins_claim_no
 WHERE c.oem_name = 'MG';
-
+================
+400301201126110505401
 
 
 
