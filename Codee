@@ -208,6 +208,22 @@ I have worked on premium mismatch and endorsement sync cases, but this one is a 
 SELECT policy_number, stage, gc_sync_error
 FROM partner_policy_db.common_policy_details
 WHERE policy_number = '201540030126790204600000';
+=========================================
+WITH mg(c) AS (VALUES
+ ('200104201126110297801'),('400403201126110148801'),('400201201126110475901'),
+ ('400301201126110505401'),('400202201126110398501'),('400702202526110020701'),
+ ('500401201126110301701'),('200701201126110359101'),('500202201126110100401'),
+ ('400201201126110478901'),('500101201126110729901'),('400301201126110490801'),
+ ('400201201126110481401'))
+SELECT mg.c AS ins_claim_no,
+       ci.oem_name   AS mi_oem,     ci.claim_status AS mi_status,
+       n.oem_name    AS nonmi_oem,  n.claim_status  AS nonmi_status, n.intimation_through,
+       r.claim_status AS reverse_stage, r.last_updated_timestamp AS reverse_updated
+FROM mg
+LEFT JOIN claimintimationdtls  ci ON ci.ins_claim_no = mg.c
+LEFT JOIN nonoemintimationdtls n  ON n.ins_claim_no  = mg.c
+LEFT JOIN claimreversesyncdtls r  ON r.ins_claim_no  = mg.c
+ORDER BY mg.c;
 
 
 
