@@ -242,6 +242,15 @@ This needs to be checked from the GC side. Kindly ask the GC team to check the s
 
 Regards,
 Rakesh Kumar Sahu
+================
+SOURCE "/aws/ecs/claim" START=-1d END=0s
+| fields @timestamp, @message
+| filter @message like /ADGProcedureCallMG/
+| filter @message like /Data not exist|No data found/
+| parse @message /(?<claim>\d{21})/
+| parse @message /(?<msg>Data not exist|[A-Za-z_ -]+\|\| No data found)/
+| stats count(*) as cnt, latest(@timestamp) as last_seen by claim, msg
+| sort claim
 
 
 
