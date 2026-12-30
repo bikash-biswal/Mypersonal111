@@ -224,6 +224,13 @@ LEFT JOIN claimintimationdtls  ci ON ci.ins_claim_no = mg.c
 LEFT JOIN nonoemintimationdtls n  ON n.ins_claim_no  = mg.c
 LEFT JOIN claimreversesyncdtls r  ON r.ins_claim_no  = mg.c
 ORDER BY mg.c;
+==============================
+SELECT COUNT(*) AS total_mg,
+       COUNT(r.ins_claim_no) AS with_reverse_sync,
+       MAX(r.last_updated_timestamp) AS last_reverse_update
+FROM claimintimationdtls c
+LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = c.ins_claim_no
+WHERE c.oem_name = 'MG';
 
 
 
