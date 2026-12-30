@@ -233,6 +233,15 @@ LEFT JOIN claimreversesyncdtls r ON r.ins_claim_no = c.ins_claim_no
 WHERE c.oem_name = 'MG';
 ================
 400301201126110505401
+=====================
+Hi Saurav,
+
+We checked the 13 MG claims. All are registered in SOEM, but stage updates are not going to MG because the GC data lookup returns "Data not exist" for the surveyor appointment stage, so the claims get skipped.
+
+This needs to be checked from the GC side. Kindly ask the GC team to check the surveyor appointment data for these MG claims. Once fixed, the stages will be pushed automatically in the next scheduler run.
+
+Regards,
+Rakesh Kumar Sahu
 
 
 
