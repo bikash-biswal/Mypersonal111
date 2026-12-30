@@ -251,6 +251,8 @@ SOURCE "/aws/ecs/claim" START=-1d END=0s
 | parse @message /(?<msg>Data not exist|[A-Za-z_ -]+\|\| No data found)/
 | stats count(*) as cnt, latest(@timestamp) as last_seen by claim, msg
 | sort claim
+============
+Ambika, saare 13 MG claims pe GC (ADG) har run mein surveyor appointment ka "Data not exist" de raha hai, isliye koi stage MG ko nahi ja raha. GC side check karna padega.
 
 
 
