@@ -199,7 +199,8 @@ FROM partner_policy_db.motor_policy_addon_details
 WHERE policy_number = '<WO 12470 ka policy number>';
 =============
 For WO 12470 (policy 201120050226790297801000), the add-on plan opted in SPP is Plan 69, with covers Depreciation, Consumables, Engine Safe, Key Loss, Passenger Assist and Liberty Complete Assistance. Total add-on premium is 6215.44.
-
+===
+Hi Janhavi, this policy is not failing due to premium mismatch. The error is "RTO Transfer Date/Sales Deed Date can only be +/- 15 days from Policy Start Date". The transfer date needs to be corrected.
 
 
 
