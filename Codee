@@ -253,7 +253,17 @@ SOURCE "/aws/ecs/claim" START=-1d END=0s
 | sort claim
 ============
 Ambika, saare 13 MG claims pe GC (ADG) har run mein surveyor appointment ka "Data not exist" de raha hai, isliye koi stage MG ko nahi ja raha. GC side check karna padega.
+==========================
+Hi Saurav,
 
+Adding the MG details as well. PFA Excel with the claim-wise error and config code.
+
+OEM name: MG
+
+For all 13 MG claims, GC (ADG) returns null for the required fields (Surveyor Visited Date / Claim Status / Claim Status OEM), so the stages are not being sent to MG. Kindly ask the GC team to check.
+
+Thanks and Regards,
+Rakesh Kumar Sahu
 
 
 
