@@ -59,4 +59,16 @@ Hence no new claim number was generated. Please share the existing claim numbers
 
 Regards,
 Rakesh
+=============
+Hi Saurav,
+
+Both MI intimations failed at GC claim validation as Duplicate Claim, so no new claim number was generated:
+
+ES01938318 (Policy: 201140040325870236200000): Duplicate of existing claim 400403201126110156101.
+ES01939442 (Policy: 201120020126870079201000): Duplicate of existing claim 200201201126110455801.
+
+These details have already been shared with you over mail. Hence closing the ticket.
+
+Regards,
+Rakesh
 
