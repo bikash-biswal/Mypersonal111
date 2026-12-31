@@ -34,3 +34,8 @@ SELECT column_name
 FROM information_schema.columns
 WHERE table_name = 'claimgcintegrationdtls'
 ORDER BY ordinal_position;
+==================
+SELECT visof_claim_no, ins_claim_no, claim_status, claim_input_request
+FROM claimgcintegrationdtls
+WHERE visof_claim_no IN ('ES01938318', 'ES01920061', 'ES01939442', 'ES01946903');
+
