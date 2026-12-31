@@ -5,3 +5,5 @@ git branch --show-current
 git checkout Developer/Dev-SOEM_Maruti_ReinspectionDate_Fix-23122026
 =====================================
 git log --oneline -3
+============
+git log --all --author="Rakesh" --stat
