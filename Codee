@@ -71,4 +71,8 @@ These details have already been shared with you over mail. Hence closing the tic
 
 Regards,
 Rakesh
+=================
+SELECT *
+FROM nonoemintimationdtls
+WHERE ins_claim_no = '200504202526110031801';
 
