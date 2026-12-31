@@ -47,4 +47,16 @@ SELECT visof_claim_no, ins_claim_no, claim_status,
 FROM claimgcintegrationdtls
 WHERE visof_claim_no IN ('ES01938318', 'ES01920061', 'ES01939442', 'ES01946903')
 ORDER BY policy_no, visof_claim_no;
+===========================
+Hi Saurav,
+
+Both intimations failed at GC claim validation as Duplicate Claim:
+
+ES01938318 (Policy: 201140040325870236200000, MH06BU8108): Duplicate of existing claim 400403201126110156101.
+ES01939442 (Policy: 201120020126870079201000, HR26EH4441): Duplicate of existing claim 200201201126110455801.
+
+Hence no new claim number was generated. Please share the existing claim numbers with MSIBPL.
+
+Regards,
+Rakesh
 
