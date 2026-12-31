@@ -17,3 +17,9 @@ WHERE ins_policy_no IN ('201140040325870236200000', '201120020126870079201000')
    OR claim_input_request LIKE '%ES01938318%'
    OR claim_input_request LIKE '%ES01939442%'
 ORDER BY request_timestamp DESC;
+=======================
+SELECT visof_claim_no, ins_claim_no, ins_policy_no, oem_name,
+       claim_status, request_timestamp, last_updated_timestamp
+FROM claimintimationdtls
+WHERE ins_policy_no IN ('201140040325870236200000', '201120020126870079201000')
+ORDER BY request_timestamp DESC;
