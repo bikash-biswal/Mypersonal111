@@ -38,4 +38,13 @@ ORDER BY ordinal_position;
 SELECT visof_claim_no, ins_claim_no, claim_status, claim_input_request
 FROM claimgcintegrationdtls
 WHERE visof_claim_no IN ('ES01938318', 'ES01920061', 'ES01939442', 'ES01946903');
+=========================================================
+SELECT visof_claim_no, ins_claim_no, claim_status,
+       claim_input_request->>'policyNo'              AS policy_no,
+       claim_input_request->>'vehicleRegistrationNo' AS reg_no,
+       claim_input_request->>'dateofLoss'            AS date_of_loss,
+       claim_input_request->>'dateofIntimation'      AS date_of_intimation
+FROM claimgcintegrationdtls
+WHERE visof_claim_no IN ('ES01938318', 'ES01920061', 'ES01939442', 'ES01946903')
+ORDER BY policy_no, visof_claim_no;
 
